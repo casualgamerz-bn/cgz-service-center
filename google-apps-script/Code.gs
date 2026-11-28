@@ -206,6 +206,104 @@ function doPost(e) {
       return corsOutput({ ok: true });
     }
 
+    // ── PS+ Live Games (GET) ────────────────────────────────────────────
+    if (action === 'getPsPlus') {
+      var psCache = CacheService.getScriptCache();
+      var psCached = psCache.get('psplus_v3');
+      if (psCached) return corsOutput(JSON.parse(psCached));
+
+      var fetchOpts = {
+        muteHttpExceptions: true,
+        followRedirects: true,
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          'Accept-Language': 'en-US,en;q=0.5'
+        }
+      };
+
+      var psHtml = '';
+      try {
+        var psRes = UrlFetchApp.fetch('https://www.playstation.com/en-us/ps-plus/whats-new/', fetchOpts);
+        psHtml = psRes.getContentText();
+      } catch(fe) {
+        return corsOutput({ ok: false, error: 'Fetch failed: ' + fe.message });
+      }
+
+      // Helper: extract og:image from a game page
+      var getOgImage = function(gameUrl) {
+        try {
+          var pg = UrlFetchApp.fetch(gameUrl, fetchOpts).getContentText();
+          var mx = pg.match(/property="og:image"\s+content="([^"]+)"/);
+          if (!mx) mx = pg.match(/content="([^"]+)"\s+property="og:image"/);
+          if (!mx) mx = pg.match(/"og:image","content":"([^"]+)"/);
+          return mx ? mx[1] : '';
+        } catch(e2) { return ''; }
+      };
+
+      // ── Parse monthly free games ─────────────────────────────────────
+      // Sony page uses markdown-like structure: ### Title\n\nDesc\n\n[Find out more](url)
+      var monthly = [];
+      var monthlyText = psHtml;
+      var growIdx  = psHtml.indexOf('Grow your library');
+      var trialIdx = psHtml.search(/Game\s+Trials/);
+      if (growIdx > -1) monthlyText = psHtml.slice(growIdx, trialIdx > growIdx ? trialIdx : psHtml.length);
+
+      var mRe = /###\s+([^\n\r]+)[\n\r]+([\s\S]*?)\[Find out more\]\((https:\/\/www\.playstation\.com\/en-us\/games\/[^)]+)\)/g;
+      var mMatch;
+      while ((mMatch = mRe.exec(monthlyText)) !== null) {
+        monthly.push({
+          title: mMatch[1].trim(),
+          desc:  mMatch[2].replace(/[\n\r]+/g, ' ').replace(/\s{2,}/g, ' ').trim().slice(0, 280),
+          url:   mMatch[3].trim(),
+          img:   ''
+        });
+      }
+
+      // Fetch cover images for monthly games (usually 3 — fits in 30s)
+      monthly.forEach(function(g) { g.img = getOgImage(g.url); });
+
+      // ── Parse game catalogue ─────────────────────────────────────────
+      var catalog = [];
+      var catText  = '';
+      var catStart = psHtml.search(/##\s+Game\s+Catalog/);
+      var catEnd   = psHtml.search(/##\s+Game\s+Trials/);
+      if (catStart > -1) catText = psHtml.slice(catStart, catEnd > catStart ? catEnd : psHtml.length);
+
+      var cRe = /###\s+([^\n\r]+)[\n\r]+([\s\S]*?)\[(?:Find out more|Learn more)\]\((https:\/\/www\.playstation\.com\/en-us\/games\/[^)]+)\)/g;
+      var cMatch;
+      while ((cMatch = cRe.exec(catText)) !== null) {
+        // Extract "Available Month Day" if present in the desc block
+        var rawDesc = cMatch[2];
+        var availMatch = rawDesc.match(/Available\s+([A-Z][a-z]+ \d+)/);
+        catalog.push({
+          title: cMatch[1].trim(),
+          desc:  rawDesc.replace(/[\n\r]+/g, ' ').replace(/\s{2,}/g, ' ').trim().slice(0, 240),
+          avail: availMatch ? availMatch[0] : '',
+          url:   cMatch[3].trim(),
+          img:   ''
+        });
+      }
+
+      // Fallback: try link-pattern parsing if section markers weren't found
+      if (catalog.length === 0 && catText.length > 0) {
+        var catLinkRe = /\[([^\]|]+)\|?\s*(?:Available\s+[A-Z][a-z]+ \d+)?[^\]]*\]\((https:\/\/www\.playstation\.com\/en-us\/games\/[^)]+)\)/g;
+        var clMatch;
+        while ((clMatch = catLinkRe.exec(catText)) !== null) {
+          catalog.push({ title: clMatch[1].trim(), desc: '', avail: '', url: clMatch[2].trim(), img: '' });
+        }
+      }
+
+      var psResult = {
+        ok:      true,
+        monthly: monthly,
+        catalog: catalog,
+        updated: new Date().toISOString()
+      };
+      psCache.put('psplus_v3', JSON.stringify(psResult), 7200); // 2-hour cache
+      return corsOutput(psResult);
+    }
+
     return corsOutput({ ok: false, error: 'Unknown action: ' + action });
   } catch (err) {
     return corsOutput({ ok: false, error: err.message });

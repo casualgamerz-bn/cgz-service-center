@@ -279,7 +279,13 @@
       return;
     }
 
-    // apply saved drag order for sortable types
+    // Default: sort descending by filename so newest upload (highest number) shows first.
+    // A saved drag order overrides this for repair/game galleries.
+    images = images.slice().sort(function (a, b) {
+      return b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: 'base' });
+    });
+
+    // apply saved drag order for sortable types (overrides default sort)
     if (type === 'repair' || type === 'game') {
       images = applyOrder(images, folder);
     }

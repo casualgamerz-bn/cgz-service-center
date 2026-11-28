@@ -172,39 +172,23 @@
     grid.innerHTML = html;
   }
 
-  /* ── SERVICES — static section show/hide ── */
-  function applyServicesSectionVisibility(content) {
-    var vis = get(content, 'services.section_visibility');
-    if (!vis) return;
-    var map = {
-      custom_build: 'custom-build'
-    };
-    Object.keys(map).forEach(function(key) {
-      var el = document.getElementById(map[key]);
-      if (!el) return;
-      var show = vis[key] !== false;
-      el.style.display = show ? '' : 'none';
+  /* ── SECTION VISIBILITY + TITLE/DESC via data-section-id ── */
+  // Any <section data-section-id="page.key"> is shown/hidden based on
+  // content.sections.page.key.visible (defaults to true when key is absent).
+  // section-tag / section-title / section-desc are already wired with data-cid
+  // so applyText() handles them; this function only does the toggle.
+  function applySectionVisibility(content) {
+    document.querySelectorAll('[data-section-id]').forEach(function(el) {
+      var sid   = el.getAttribute('data-section-id'); // e.g. "home.consoles_gallery"
+      var vis   = get(content, 'sections.' + sid + '.visible');
+      // If the key exists in content.json and is explicitly false → hide
+      el.style.display = (vis === false) ? 'none' : '';
     });
   }
 
-  /* ── HOME — static section show/hide ── */
-  function applyHomeSectionVisibility(content) {
-    var vis = get(content, 'home.section_visibility');
-    if (!vis) return;
-    var map = {
-      consoles_gallery: 'consoles-gallery',
-      creative_apps:    'creative-apps',
-      brands_logos:     'brands-logos',
-      home_reviews:     'home-reviews',
-      pc_games:         'pc-games'
-    };
-    Object.keys(map).forEach(function(key) {
-      var el = document.getElementById(map[key]);
-      if (!el) return;
-      var show = vis[key] !== false; // default visible if key missing
-      el.style.display = show ? '' : 'none';
-    });
-  }
+  /* ── LEGACY — kept for backward compat (no-ops when new sections block exists) ── */
+  function applyServicesSectionVisibility() {}
+  function applyHomeSectionVisibility() {}
 
   /* ── CUSTOM SECTIONS — slot-based rendering across all pages ── */
   function renderCustomSections(content) {
@@ -295,6 +279,7 @@
   function apply(content) {
     window.cgzContent = content; // expose for other scripts (e.g. top-games.js)
     applyText(content);
+    applySectionVisibility(content);
     applyHomeSectionVisibility(content);
     applyServicesSectionVisibility(content);
     renderServiceCards(content);

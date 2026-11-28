@@ -119,12 +119,12 @@
   </style>
 
   <!-- SERVICES OVERVIEW -->
-  <section class="section" id="services">
+  <section class="section" id="services" data-section-id="home.services">
     <div class="container">
       <div class="section-header fade-in">
-        <div class="section-tag">What We Do</div>
-        <h2 class="section-title">Expert <span class="highlight">Repair Services</span></h2>
-        <p class="section-desc">From cracked screens to corrupted systems — we fix it all with speed and precision.</p>
+        <div class="section-tag" data-cid="sections.home.services.tag">What We Do</div>
+        <h2 class="section-title" data-cid="sections.home.services.title">Expert <span class="highlight">Repair Services</span></h2>
+        <p class="section-desc" data-cid="sections.home.services.desc">From cracked screens to corrupted systems — we fix it all with speed and precision.</p>
         <div class="glow-divider"></div>
       </div>
 
@@ -132,9 +132,9 @@
 
       <!-- WORKSHOP SNAPSHOTS — auto-loads from images/workshop/ on GitHub -->
       <div class="section-header fade-in" style="margin-top:3.5rem;">
-        <div class="section-tag">Workshop Snapshots</div>
-        <h3 class="section-title" style="font-size:clamp(1.2rem,2.5vw,1.8rem);">Inside the <span class="highlight">Repair Lab</span></h3>
-        <p class="section-desc" style="font-size:0.9rem;">Real repairs. Real results. — Upload any photo to <strong>images/workshop/</strong> on GitHub to add it here automatically.</p>
+        <div class="section-tag" data-cid="sections.home.workshop.tag">Workshop Snapshots</div>
+        <h3 class="section-title" style="font-size:clamp(1.2rem,2.5vw,1.8rem);" data-cid="sections.home.workshop.title">Inside the <span class="highlight">Repair Lab</span></h3>
+        <p class="section-desc" style="font-size:0.9rem;" data-cid="sections.home.workshop.desc">Real repairs. Real results. — Upload any photo to <strong>images/workshop/</strong> on GitHub to add it here automatically.</p>
       </div>
       <div class="auto-gallery fade-in" data-folder="images/workshop" data-type="repair"></div>
 
@@ -147,7 +147,7 @@
   <div id="cgz-slot-home-after-services"></div>
 
   <!-- WHY US -->
-  <section class="section" style="background: rgba(0,245,255,0.02);">
+  <section class="section" style="background: rgba(0,245,255,0.02);" data-section-id="home.about_teaser">
     <div class="container">
       <div class="why-grid">
         <div class="why-visual fade-in">
@@ -173,8 +173,8 @@
         </div>
 
         <div class="features-list fade-in">
-          <div class="section-tag" style="display:inline-block; margin-bottom:1rem;">Why Choose Us</div>
-          <h2 class="section-title" style="text-align:left; margin-bottom:0.5rem;">Technicians Who <span class="highlight">Actually Game</span></h2>
+          <div class="section-tag" style="display:inline-block; margin-bottom:1rem;" data-cid="sections.home.about_teaser.tag">Why Choose Us</div>
+          <h2 class="section-title" style="text-align:left; margin-bottom:0.5rem;" data-cid="sections.home.about_teaser.title">Technicians Who <span class="highlight">Actually Game</span></h2>
           <p style="color:var(--text-secondary); margin-bottom:2rem;">We're gamers first, technicians second. We understand what your setup means to you.</p>
 
           <div class="feature-item">
@@ -216,15 +216,12 @@
   </section>
 
   <!-- PS PLUS MONTHLY GAMES -->
-  <section class="section" id="psplus">
+  <section class="section" id="psplus" data-section-id="home.psplus">
     <div class="container">
       <div class="section-header fade-in">
-        <div class="section-tag">PlayStation Network</div>
-        <h2 class="section-title">
-          <span class="ps-plus-logo">PS+</span>
-          <span class="highlight"> Monthly Free Games</span>
-        </h2>
-        <p class="section-desc">Free games included with PlayStation Plus — updated every month. Essential · Extra · Premium</p>
+        <div class="section-tag" data-cid="sections.home.psplus.tag">PlayStation Network</div>
+        <h2 class="section-title" data-cid="sections.home.psplus.title"><span class="ps-plus-logo">PS+</span> <span class="highlight">Monthly Free Games</span></h2>
+        <p class="section-desc" data-cid="sections.home.psplus.desc">Free games included with PlayStation Plus — updated every month. Essential · Extra · Premium</p>
         <div class="glow-divider"></div>
       </div>
 
@@ -253,15 +250,12 @@
   </section>
 
   <!-- PS+ REAL-TIME LIVE GAMES ─────────────────────────────────────── -->
-  <section class="section" id="psplus-live" style="background:linear-gradient(180deg,rgba(0,0,80,0.18) 0%,transparent 100%);padding-top:0;">
+  <section class="section" id="psplus-live" data-section-id="home.psplus_live" style="background:linear-gradient(180deg,rgba(0,0,80,0.18) 0%,transparent 100%);padding-top:0;">
     <div class="container">
       <div class="section-header fade-in" style="padding-top:2.5rem;">
-        <div class="section-tag" style="background:linear-gradient(90deg,#003791,#003eab);border-color:#003eab55;color:#6fa3ef;">PlayStation</div>
-        <h2 class="section-title">
-          <span style="color:#6fa3ef;">PS+</span>
-          <span class="highlight"> Live Game Library</span>
-        </h2>
-        <p class="section-desc">Real-time data pulled directly from Sony PlayStation — updated automatically every 2 hours.</p>
+        <div class="section-tag" style="background:linear-gradient(90deg,#003791,#003eab);border-color:#003eab55;color:#6fa3ef;" data-cid="sections.home.psplus_live.tag">PlayStation</div>
+        <h2 class="section-title" data-cid="sections.home.psplus_live.title"><span style="color:#6fa3ef;">PS+</span> <span class="highlight">Live Game Library</span></h2>
+        <p class="section-desc" data-cid="sections.home.psplus_live.desc">Real-time data pulled directly from Sony PlayStation — updated automatically every 2 hours.</p>
         <div class="glow-divider" style="background:linear-gradient(90deg,transparent,#003eab,transparent);"></div>
       </div>
 
@@ -515,12 +509,12 @@
   </script>
 
   <!-- LATEST RELEASED GAMES — auto-loads from images/latest-games/ -->
-  <section class="section" style="background: rgba(255,0,128,0.02);" id="latest-games">
+  <section class="section" style="background: rgba(255,0,128,0.02);" id="latest-games" data-section-id="home.latest_games">
     <div class="container">
       <div class="section-header fade-in">
-        <div class="section-tag">Just Dropped</div>
-        <h2 class="section-title">Latest <span class="highlight">Released Games</span></h2>
-        <p class="section-desc">Freshest titles across all platforms — upload cover art to <strong>images/latest-games/</strong> on GitHub to add cards here.</p>
+        <div class="section-tag" data-cid="sections.home.latest_games.tag">Just Dropped</div>
+        <h2 class="section-title" data-cid="sections.home.latest_games.title">Latest <span class="highlight">Released Games</span></h2>
+        <p class="section-desc" data-cid="sections.home.latest_games.desc">Freshest titles across all platforms — upload cover art to <strong>images/latest-games/</strong> on GitHub to add cards here.</p>
         <div class="glow-divider"></div>
       </div>
       <div class="auto-gallery fade-in" data-folder="images/latest-games" data-type="game"></div>
@@ -528,12 +522,12 @@
   </section>
 
   <!-- PC GAMES GALLERY — auto-loads from images/latest-games/ shared folder -->
-  <section class="section" id="pc-games">
+  <section class="section" id="pc-games" data-section-id="home.pc_games">
     <div class="container">
       <div class="section-header fade-in">
-        <div class="section-tag">PC Gaming</div>
-        <h2 class="section-title">Top <span class="highlight">PC Games</span> Right Now</h2>
-        <p class="section-desc">Must-play titles on PC — upload cover art to <strong>images/latest-games/</strong> and they appear here too.</p>
+        <div class="section-tag" data-cid="sections.home.pc_games.tag">PC Gaming</div>
+        <h2 class="section-title" data-cid="sections.home.pc_games.title">Top <span class="highlight">PC Games</span> Right Now</h2>
+        <p class="section-desc" data-cid="sections.home.pc_games.desc">Must-play titles on PC — upload cover art to <strong>images/latest-games/</strong> and they appear here too.</p>
         <div class="glow-divider"></div>
       </div>
       <div class="auto-gallery fade-in" data-folder="images/latest-games" data-type="game"></div>
@@ -541,12 +535,12 @@
   </section>
 
   <!-- CONSOLES IMAGE GALLERY — auto-loads from images/consoles/ -->
-  <section class="section" style="background: rgba(0,245,255,0.02);" id="consoles-gallery">
+  <section class="section" style="background: rgba(0,245,255,0.02);" id="consoles-gallery" data-section-id="home.consoles_gallery">
     <div class="container">
       <div class="section-header fade-in">
-        <div class="section-tag">Hardware</div>
-        <h2 class="section-title">Consoles <span class="highlight">Gallery</span></h2>
-        <p class="section-desc">PlayStation, Xbox, Nintendo & more — upload photos to <strong>images/consoles/</strong> on GitHub.</p>
+        <div class="section-tag" data-cid="sections.home.consoles_gallery.tag">Hardware</div>
+        <h2 class="section-title" data-cid="sections.home.consoles_gallery.title">Consoles <span class="highlight">Gallery</span></h2>
+        <p class="section-desc" data-cid="sections.home.consoles_gallery.desc">PlayStation, Xbox, Nintendo & more — upload photos to <strong>images/consoles/</strong> on GitHub.</p>
         <div class="glow-divider"></div>
       </div>
       <div class="auto-gallery fade-in" data-folder="images/consoles" data-type="console"></div>
@@ -554,12 +548,12 @@
   </section>
 
   <!-- TOP 5 NEWEST GAMES — real-time from RAWG API -->
-  <section class="section" id="new-games-section">
+  <section class="section" id="new-games-section" data-section-id="home.new_games">
     <div class="container">
       <div class="section-header fade-in">
-        <div class="section-tag">Just Released</div>
-        <h2 class="section-title">Top 5 <span class="highlight">New Games</span></h2>
-        <p class="section-desc">Latest PC &amp; console releases you should be playing right now.</p>
+        <div class="section-tag" data-cid="sections.home.new_games.tag">Just Released</div>
+        <h2 class="section-title" data-cid="sections.home.new_games.title">Top 5 <span class="highlight">New Games</span></h2>
+        <p class="section-desc" data-cid="sections.home.new_games.desc">Latest PC &amp; console releases you should be playing right now.</p>
         <div class="glow-divider"></div>
       </div>
       <div id="new-games-tabs" class="fade-in" style="display:flex;justify-content:center;gap:0.5rem;margin-bottom:2rem;flex-wrap:wrap;"></div>
@@ -568,12 +562,12 @@
   </section>
 
   <!-- TOP 5 BEST GAMES — real-time from RAWG API -->
-  <section class="section" id="top-games-section">
+  <section class="section" id="top-games-section" data-section-id="home.top_games">
     <div class="container">
       <div class="section-header fade-in">
-        <div class="section-tag">Top Picks</div>
-        <h2 class="section-title">Top 5 <span class="highlight">Best Games</span></h2>
-        <p class="section-desc" id="top-games-desc">Best-rated games across PC &amp; consoles — updated automatically.</p>
+        <div class="section-tag" data-cid="sections.home.top_games.tag">Top Picks</div>
+        <h2 class="section-title" data-cid="sections.home.top_games.title">Top 5 <span class="highlight">Best Games</span></h2>
+        <p class="section-desc" id="top-games-desc" data-cid="sections.home.top_games.desc">Best-rated games across PC &amp; consoles — updated automatically.</p>
         <div class="glow-divider"></div>
       </div>
       <div id="top-games-tabs" class="fade-in" style="display:flex;justify-content:center;gap:0.5rem;margin-bottom:2rem;flex-wrap:wrap;"></div>
@@ -582,12 +576,12 @@
   </section>
 
   <!-- TOP 10 RETRO GAMES — classic titles across all consoles -->
-  <section class="section" id="retro-games-section" style="background:rgba(255,183,0,0.02);">
+  <section class="section" id="retro-games-section" data-section-id="home.retro_games" style="background:rgba(255,183,0,0.02);">
     <div class="container">
       <div class="section-header fade-in">
-        <div class="section-tag">All-Time Classics</div>
-        <h2 class="section-title">Top 10 <span class="highlight">Retro Games</span></h2>
-        <p class="section-desc">Legendary titles from the golden age of gaming — every console, every era.</p>
+        <div class="section-tag" data-cid="sections.home.retro_games.tag">All-Time Classics</div>
+        <h2 class="section-title" data-cid="sections.home.retro_games.title">Top 10 <span class="highlight">Retro Games</span></h2>
+        <p class="section-desc" data-cid="sections.home.retro_games.desc">Legendary titles from the golden age of gaming — every console, every era.</p>
         <div class="glow-divider"></div>
       </div>
       <div id="retro-games-filter" class="fade-in" style="display:flex;justify-content:center;gap:0.5rem;margin-bottom:2rem;flex-wrap:wrap;"></div>
@@ -596,12 +590,12 @@
   </section>
 
     <!-- GAME HIGHLIGHTS — live feed from PlayStation YouTube channel -->
-  <section class="section" style="background: rgba(0,245,255,0.02);" id="game-highlights">
+  <section class="section" style="background: rgba(0,245,255,0.02);" id="game-highlights" data-section-id="home.yt_highlights">
     <div class="container">
       <div class="section-header fade-in">
-        <div class="section-tag">PlayStation Official</div>
-        <h2 class="section-title">Game <span class="highlight">Highlights</span></h2>
-        <p class="section-desc">Latest videos direct from PlayStation's official YouTube channel — updated automatically.</p>
+        <div class="section-tag" data-cid="sections.home.yt_highlights.tag">PlayStation Official</div>
+        <h2 class="section-title" data-cid="sections.home.yt_highlights.title">Game <span class="highlight">Highlights</span></h2>
+        <p class="section-desc" data-cid="sections.home.yt_highlights.desc">Latest videos direct from PlayStation's official YouTube channel — updated automatically.</p>
         <div class="glow-divider"></div>
       </div>
       <!-- data-channel = PlayStation YouTube channel ID | data-max = how many videos to show -->
@@ -610,12 +604,12 @@
   </section>
 
   <!-- CREATIVE APPS GALLERY — auto-loads from images/creative-apps/ -->
-  <section class="section" id="creative-apps">
+  <section class="section" id="creative-apps" data-section-id="home.creative_apps">
     <div class="container">
       <div class="section-header fade-in">
-        <div class="section-tag">Tools We Use</div>
-        <h2 class="section-title">Creative <span class="highlight">Apps Gallery</span></h2>
-        <p class="section-desc">Software & tools the CGZ team uses — upload app icons/screenshots to <strong>images/creative-apps/</strong> on GitHub.</p>
+        <div class="section-tag" data-cid="sections.home.creative_apps.tag">Tools We Use</div>
+        <h2 class="section-title" data-cid="sections.home.creative_apps.title">Creative <span class="highlight">Apps Gallery</span></h2>
+        <p class="section-desc" data-cid="sections.home.creative_apps.desc">Software &amp; tools the CGZ team uses — upload app icons/screenshots to <strong>images/creative-apps/</strong> on GitHub.</p>
         <div class="glow-divider"></div>
       </div>
       <div class="auto-gallery fade-in" data-folder="images/creative-apps" data-type="app"></div>
@@ -623,12 +617,12 @@
   </section>
 
   <!-- COMPANY LOGOS / BRANDS — auto-loads from images/logos/ -->
-  <section class="section" style="background: rgba(255,0,128,0.02);" id="brands-logos">
+  <section class="section" style="background: rgba(255,0,128,0.02);" id="brands-logos" data-section-id="home.brands_logos">
     <div class="container">
       <div class="section-header fade-in">
-        <div class="section-tag">Brands We Support</div>
-        <h2 class="section-title">Partners <span class="highlight">& Brands</span></h2>
-        <p class="section-desc">Brands and manufacturers we work with — upload logos to <strong>images/logos/</strong> on GitHub.</p>
+        <div class="section-tag" data-cid="sections.home.brands_logos.tag">Brands We Support</div>
+        <h2 class="section-title" data-cid="sections.home.brands_logos.title">Partners <span class="highlight">&amp; Brands</span></h2>
+        <p class="section-desc" data-cid="sections.home.brands_logos.desc">Brands and manufacturers we work with — upload logos to <strong>images/logos/</strong> on GitHub.</p>
         <div class="glow-divider"></div>
       </div>
       <div class="auto-gallery fade-in" data-folder="images/logos" data-type="logo"></div>
@@ -636,12 +630,12 @@
   </section>
 
     <!-- TESTIMONIALS -->
-  <section class="section" id="home-reviews">
+  <section class="section" id="home-reviews" data-section-id="home.home_reviews">
     <div class="container">
       <div class="section-header fade-in">
-        <div class="section-tag">Reviews</div>
-        <h2 class="section-title">What <span class="highlight">Gamers Say</span></h2>
-        <p class="section-desc">Real reviews from our community of satisfied customers.</p>
+        <div class="section-tag" data-cid="sections.home.home_reviews.tag">Reviews</div>
+        <h2 class="section-title" data-cid="sections.home.home_reviews.title">What <span class="highlight">Gamers Say</span></h2>
+        <p class="section-desc" data-cid="sections.home.home_reviews.desc">Real reviews from our community of satisfied customers.</p>
         <div class="glow-divider"></div>
       </div>
 

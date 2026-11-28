@@ -186,6 +186,9 @@
       <button class="tab-btn" onclick="showTab('contact')" id="tab-contact">
         <span>📞</span> <span class="tab-label">Contact</span>
       </button>
+      <button class="tab-btn" onclick="showTab('pages')" id="tab-pages">
+        <span>🗂️</span> <span class="tab-label">Page Sections</span>
+      </button>
       <div class="sidebar-section">Custom</div>
       <button class="tab-btn" onclick="showTab('sections')" id="tab-sections">
         <span>🧩</span> <span class="tab-label">Sections</span>
@@ -502,6 +505,37 @@
       </div>
 
       <!-- CUSTOM SECTIONS -->
+      <!-- PAGE SECTIONS — visibility + title/tag/desc for every section -->
+      <div class="tab-panel" id="panel-pages">
+        <div class="panel-title">🗂️ Page Sections</div>
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;line-height:1.6;">
+          Toggle any section <strong style="color:#39ff14;">visible</strong> or <strong style="color:#ff4466;">hidden</strong>, and edit its label, title, and description.
+          Hit <strong style="color:var(--cyan)">Save All Changes</strong> when done.
+        </p>
+
+        <style>
+          .pg-page-block { margin-bottom:2rem; }
+          .pg-page-label { font-family:var(--font-b); font-size:0.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--cyan); border-bottom:1px solid rgba(0,245,255,0.15); padding-bottom:.4rem; margin-bottom:1rem; }
+          .pg-row { display:flex; align-items:flex-start; gap:.8rem; padding:.9rem; border:1px solid rgba(255,255,255,0.07); border-radius:10px; margin-bottom:.6rem; background:rgba(255,255,255,0.025); }
+          .pg-row.hidden-row { opacity:.45; }
+          .pg-toggle { flex-shrink:0; display:flex; flex-direction:column; align-items:center; gap:.35rem; padding-top:.1rem; }
+          .pg-eye { width:2.1rem;height:2.1rem;border-radius:50%;border:none;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .18s; }
+          .pg-eye.on  { background:rgba(57,255,20,.18); color:#39ff14; border:1px solid rgba(57,255,20,.35); }
+          .pg-eye.off { background:rgba(255,68,102,.18); color:#ff4466; border:1px solid rgba(255,68,102,.35); }
+          .pg-vis-label { font-size:.58rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+          .pg-vis-label.on  { color:#39ff14; }
+          .pg-vis-label.off { color:#ff4466; }
+          .pg-fields { flex:1; min-width:0; display:flex; flex-direction:column; gap:.45rem; }
+          .pg-fields label { font-size:.65rem; color:var(--muted); font-weight:600; letter-spacing:.05em; text-transform:uppercase; margin-bottom:.15rem; display:block; }
+          .pg-fields input, .pg-fields textarea { width:100%; background:var(--darker); border:1px solid rgba(255,255,255,0.1); color:var(--text); border-radius:7px; padding:.38rem .6rem; font-size:.78rem; font-family:var(--font-b); }
+          .pg-fields input:focus, .pg-fields textarea:focus { border-color:var(--cyan); outline:none; }
+          .pg-fields textarea { resize:vertical; min-height:52px; }
+          .pg-section-name { font-size:.62rem; color:var(--muted); font-weight:700; letter-spacing:.05em; margin-bottom:.4rem; text-transform:uppercase; }
+        </style>
+
+        <div id="pg-panels-container"></div>
+      </div>
+
       <div class="tab-panel" id="panel-sections">
         <div class="panel-title">🧩 Custom Sections</div>
         <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;line-height:1.6;">Add custom sections with text, images, or cards to any page. Hit <strong style="color:var(--cyan)">Save All Changes</strong> when done.</p>
@@ -993,6 +1027,7 @@
       if (!s.slot && s.page) { s.slot = pageBottomMap[s.page] || (s.page + '-bottom'); delete s.page; }
     });
     renderCsPanel();
+    fillPageSections(content);
   }
 
   /* ─── BUILD CONTENT OBJECT ─── */
@@ -1008,6 +1043,8 @@
     });
     // Inject custom sections
     obj.custom_sections = customSections;
+    // Inject page section visibility + titles
+    obj.sections = buildPageSections();
     return obj;
   }
 
@@ -1039,6 +1076,123 @@
       })
       .catch(function(err) { statusEl.textContent = '❌ ' + err.message; statusEl.className = 'err'; })
       .finally(function(){ saveBtn.disabled = false; });
+  }
+
+  /* ─── PAGE SECTIONS PANEL ─── */
+  var PAGE_SECTIONS_MAP = [
+    { page:'home', label:'🏠 Home', sections:[
+      {id:'services',      name:'What We Do / Expert Repair Services'},
+      {id:'workshop',      name:'Workshop Snapshots'},
+      {id:'about_teaser',  name:'Why Choose Us'},
+      {id:'psplus',        name:'PS+ Monthly Free Games'},
+      {id:'psplus_live',   name:'PS+ Live Game Library'},
+      {id:'latest_games',  name:'Latest Released Games'},
+      {id:'pc_games',      name:'Top PC Games'},
+      {id:'consoles_gallery', name:'Consoles Gallery'},
+      {id:'new_games',     name:'Top 5 New Games'},
+      {id:'top_games',     name:'Top 5 Best Games'},
+      {id:'retro_games',   name:'Top 10 Retro Games'},
+      {id:'yt_highlights', name:'Game Highlights (YouTube)'},
+      {id:'creative_apps', name:'Creative Apps Gallery'},
+      {id:'brands_logos',  name:'Partners & Brands'},
+      {id:'home_reviews',  name:'What Gamers Say (Reviews)'}
+    ]},
+    { page:'about', label:'👥 About', sections:[
+      {id:'story',   name:'Our Story'},
+      {id:'values',  name:'What We Stand For'},
+      {id:'team',    name:'Meet Our Technicians'},
+      {id:'reviews', name:'Customer Reviews'}
+    ]},
+    { page:'services', label:'🔧 Services', sections:[
+      {id:'pc',           name:'PC & Desktop Repair'},
+      {id:'laptop',       name:'Laptop Repair'},
+      {id:'console',      name:'Console Repair'},
+      {id:'software',     name:'Software Services'},
+      {id:'custom_build', name:'Custom PC Builds'},
+      {id:'accessories',  name:'Controller & Peripheral Repair'}
+    ]},
+    { page:'contact', label:'📞 Contact', sections:[
+      {id:'main',     name:'Contact Us'},
+      {id:'location', name:'Our Location'}
+    ]}
+  ];
+
+  // sections data mirror (editable by UI)
+  var pageSectionsData = {};
+
+  function fillPageSections(content) {
+    var secs = (content && content.sections) || {};
+    // Deep-clone into our data mirror
+    pageSectionsData = JSON.parse(JSON.stringify(secs));
+    var container = document.getElementById('pg-panels-container');
+    if (!container) return;
+    var html = '';
+    PAGE_SECTIONS_MAP.forEach(function(pg) {
+      html += '<div class="pg-page-block">';
+      html += '<div class="pg-page-label">' + pg.label + '</div>';
+      pg.sections.forEach(function(sec) {
+        var dat = (secs[pg.page] && secs[pg.page][sec.id]) || {};
+        var vis = dat.visible !== false;
+        html += '<div class="pg-row' + (vis ? '' : ' hidden-row') + '" id="pg-row-' + pg.page + '-' + sec.id + '">';
+        // Eye toggle
+        html += '<div class="pg-toggle">';
+        html += '<button class="pg-eye ' + (vis ? 'on' : 'off') + '" onclick="pgToggleVis(\'' + pg.page + '\',\'' + sec.id + '\')" title="Toggle visibility">' + (vis ? '👁' : '🚫') + '</button>';
+        html += '<span class="pg-vis-label ' + (vis ? 'on' : 'off') + '" id="pg-vislabel-' + pg.page + '-' + sec.id + '">' + (vis ? 'Visible' : 'Hidden') + '</span>';
+        html += '</div>';
+        // Fields
+        html += '<div class="pg-fields">';
+        html += '<div class="pg-section-name">' + sec.name + '</div>';
+        html += '<div><label>Tag</label><input type="text" data-pg-field="' + pg.page + '.' + sec.id + '.tag" value="' + escHtml(dat.tag||'') + '" placeholder="Small label above title"></div>';
+        html += '<div><label>Title <small style="opacity:.6;font-weight:400">(HTML allowed)</small></label><input type="text" data-pg-field="' + pg.page + '.' + sec.id + '.title" value="' + escHtml(dat.title||'') + '" placeholder="Section heading"></div>';
+        if (dat.desc !== undefined || ['services','workshop','psplus','psplus_live','latest_games','pc_games','consoles_gallery','new_games','top_games','retro_games','yt_highlights','creative_apps','brands_logos','home_reviews'].indexOf(sec.id) !== -1) {
+          html += '<div><label>Description</label><textarea data-pg-field="' + pg.page + '.' + sec.id + '.desc" placeholder="Short description under the title">' + escHtml(dat.desc||'') + '</textarea></div>';
+        }
+        html += '</div>'; // .pg-fields
+        html += '</div>'; // .pg-row
+      });
+      html += '</div>';
+    });
+    container.innerHTML = html;
+  }
+
+  function pgToggleVis(page, sid) {
+    var row   = document.getElementById('pg-row-' + page + '-' + sid);
+    var eye   = row.querySelector('.pg-eye');
+    var label = document.getElementById('pg-vislabel-' + page + '-' + sid);
+    // read current state from data mirror
+    if (!pageSectionsData[page]) pageSectionsData[page] = {};
+    if (!pageSectionsData[page][sid]) pageSectionsData[page][sid] = {};
+    var nowVis = pageSectionsData[page][sid].visible !== false;
+    var nextVis = !nowVis;
+    pageSectionsData[page][sid].visible = nextVis;
+    // update UI
+    eye.className   = 'pg-eye ' + (nextVis ? 'on' : 'off');
+    eye.textContent = nextVis ? '👁' : '🚫';
+    label.className = 'pg-vis-label ' + (nextVis ? 'on' : 'off');
+    label.textContent = nextVis ? 'Visible' : 'Hidden';
+    row.classList.toggle('hidden-row', !nextVis);
+  }
+
+  function buildPageSections() {
+    // Start from data mirror (has visible flags)
+    var out = JSON.parse(JSON.stringify(pageSectionsData));
+    // Apply any text edits from inputs/textareas
+    document.querySelectorAll('[data-pg-field]').forEach(function(el) {
+      var path  = el.getAttribute('data-pg-field').split('.');
+      var page  = path[0], sid = path[1], key = path[2];
+      if (!out[page]) out[page] = {};
+      if (!out[page][sid]) out[page][sid] = {};
+      out[page][sid][key] = el.value;
+    });
+    return out;
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g,'&amp;')
+      .replace(/"/g,'&quot;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;');
   }
 
   /* ─── TABS ─── */

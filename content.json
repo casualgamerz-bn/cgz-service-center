@@ -543,5 +543,177 @@
         }
       ]
     }
-  ]
+  ],
+  "sections": {
+    "home": {
+      "services": {
+        "tag": "What We Do",
+        "title": "Expert <span class='highlight'>Repair Services</span>",
+        "desc": "From cracked screens to corrupted systems — we fix it all with speed and precision.",
+        "visible": true
+      },
+      "workshop": {
+        "tag": "Workshop Snapshots",
+        "title": "Inside the <span class='highlight'>Repair Lab</span>",
+        "desc": "Real repairs. Real results. Upload any photo to images/workshop/ on GitHub to add it here.",
+        "visible": true
+      },
+      "about_teaser": {
+        "tag": "Why Choose Us",
+        "title": "Technicians Who <span class='highlight'>Actually Game</span>",
+        "desc": "",
+        "visible": true
+      },
+      "psplus": {
+        "tag": "PlayStation Network",
+        "title": "<span class='ps-plus-logo'>PS+</span> <span class='highlight'>Monthly Free Games</span>",
+        "desc": "Free games included with PlayStation Plus — updated every month. Essential · Extra · Premium",
+        "visible": true
+      },
+      "psplus_live": {
+        "tag": "PlayStation",
+        "title": "<span style='color:#6fa3ef;'>PS+</span> <span class='highlight'>Live Game Library</span>",
+        "desc": "Real-time data pulled directly from Sony PlayStation — updated automatically every 2 hours.",
+        "visible": true
+      },
+      "latest_games": {
+        "tag": "Just Dropped",
+        "title": "Latest <span class='highlight'>Released Games</span>",
+        "desc": "Freshest titles across all platforms — upload cover art to images/latest-games/ on GitHub.",
+        "visible": true
+      },
+      "pc_games": {
+        "tag": "PC Gaming",
+        "title": "Top <span class='highlight'>PC Games</span> Right Now",
+        "desc": "Must-play titles on PC — upload cover art to images/latest-games/ and they appear here too.",
+        "visible": true
+      },
+      "consoles_gallery": {
+        "tag": "Hardware",
+        "title": "Consoles <span class='highlight'>Gallery</span>",
+        "desc": "PlayStation, Xbox, Nintendo & more — upload photos to images/consoles/ on GitHub.",
+        "visible": true
+      },
+      "new_games": {
+        "tag": "Just Released",
+        "title": "Top 5 <span class='highlight'>New Games</span>",
+        "desc": "Latest PC & console releases you should be playing right now.",
+        "visible": true
+      },
+      "top_games": {
+        "tag": "Top Picks",
+        "title": "Top 5 <span class='highlight'>Best Games</span>",
+        "desc": "Best-rated games across PC & consoles — updated automatically.",
+        "visible": true
+      },
+      "retro_games": {
+        "tag": "All-Time Classics",
+        "title": "Top 10 <span class='highlight'>Retro Games</span>",
+        "desc": "Legendary titles from the golden age of gaming — every console, every era.",
+        "visible": true
+      },
+      "yt_highlights": {
+        "tag": "PlayStation Official",
+        "title": "Game <span class='highlight'>Highlights</span>",
+        "desc": "Latest videos direct from PlayStation's official YouTube channel — updated automatically.",
+        "visible": true
+      },
+      "creative_apps": {
+        "tag": "Tools We Use",
+        "title": "Creative <span class='highlight'>Apps Gallery</span>",
+        "desc": "Software & tools the CGZ team uses — upload app icons/screenshots to images/creative-apps/.",
+        "visible": false
+      },
+      "brands_logos": {
+        "tag": "Brands We Support",
+        "title": "Partners <span class='highlight'>& Brands</span>",
+        "desc": "Brands and manufacturers we work with — upload logos to images/logos/ on GitHub.",
+        "visible": false
+      },
+      "home_reviews": {
+        "tag": "Reviews",
+        "title": "What <span class='highlight'>Gamers Say</span>",
+        "desc": "Real reviews from our community of satisfied customers.",
+        "visible": false
+      }
+    },
+    "about": {
+      "story": {
+        "tag": "Our Story",
+        "title": "Started From a <span class='highlight'>Garage</span>",
+        "desc": "",
+        "visible": true
+      },
+      "values": {
+        "tag": "Our Values",
+        "title": "What We <span class='highlight'>Stand For</span>",
+        "desc": "",
+        "visible": true
+      },
+      "team": {
+        "tag": "The Team",
+        "title": "Meet Our <span class='highlight'>Technicians</span>",
+        "desc": "Certified, passionate, and always leveling up their skills.",
+        "visible": true
+      },
+      "reviews": {
+        "tag": "Community Love",
+        "title": "Customer <span class='highlight'>Reviews</span>",
+        "desc": "",
+        "visible": true
+      }
+    },
+    "services": {
+      "pc": {
+        "tag": "Desktops & Towers",
+        "title": "🖥️ PC & Desktop <span class='highlight'>Repair</span>",
+        "desc": "",
+        "visible": true
+      },
+      "laptop": {
+        "tag": "Portable Computing",
+        "title": "💻 Laptop <span class='highlight'>Repair</span>",
+        "desc": "",
+        "visible": true
+      },
+      "console": {
+        "tag": "Gaming Consoles",
+        "title": "🎮 Console <span class='highlight'>Repair</span>",
+        "desc": "",
+        "visible": true
+      },
+      "software": {
+        "tag": "Digital Services",
+        "title": "⚙️ Software <span class='highlight'>Services</span>",
+        "desc": "",
+        "visible": true
+      },
+      "custom_build": {
+        "tag": "Build Services",
+        "title": "🔨 Custom PC <span class='highlight'>Builds</span>",
+        "desc": "",
+        "visible": true
+      },
+      "accessories": {
+        "tag": "Peripherals & Controllers",
+        "title": "🕹️ Controller & <span class='highlight'>Peripheral Repair</span>",
+        "desc": "",
+        "visible": true
+      }
+    },
+    "contact": {
+      "main": {
+        "tag": "Get In Touch",
+        "title": "Contact <span class='highlight'>Us</span>",
+        "desc": "",
+        "visible": true
+      },
+      "location": {
+        "tag": "Find Us",
+        "title": "Our <span class='highlight'>Location</span>",
+        "desc": "",
+        "visible": true
+      }
+    }
+  }
 }

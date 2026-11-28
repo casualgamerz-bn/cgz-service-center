@@ -505,11 +505,11 @@
         });
     }
 
-    // Load once sheets-config.js has set _SHEETS_URL
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', loadPsLive);
+    // Wait for window load so sheets-config.js is guaranteed to have run
+    if (document.readyState === 'complete') {
+      loadPsLive();
     } else {
-      setTimeout(loadPsLive, 100); // slight delay so sheets-config.js runs first
+      window.addEventListener('load', loadPsLive);
     }
   })();
   </script>

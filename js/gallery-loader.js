@@ -50,6 +50,8 @@
   /* ── lightbox ────────────────────────────────────────── */
 
   var lightbox = null;
+  var lbImages = [];   // array of {url, alt} for the current gallery
+  var lbIndex  = 0;   // which image is open
 
   function initLightbox() {
     if (lightbox) return;
@@ -57,44 +59,110 @@
     lightbox.id = 'cgz-lightbox';
     lightbox.style.cssText = [
       'display:none;position:fixed;inset:0;z-index:9999',
-      'background:rgba(0,0,0,0.92)',
+      'background:rgba(0,0,0,0.95)',
       'align-items:center;justify-content:center',
-      'cursor:zoom-out;padding:1rem'
+      'padding:1rem;user-select:none'
     ].join(';');
 
     var img = document.createElement('img');
-    img.style.cssText = 'max-width:92vw;max-height:92vh;border-radius:12px;object-fit:contain;box-shadow:0 8px 48px rgba(0,0,0,0.6);pointer-events:none';
+    img.style.cssText = 'max-width:92vw;max-height:92vh;border-radius:0;object-fit:contain;box-shadow:0 8px 48px rgba(0,0,0,0.7);pointer-events:none;transition:opacity .15s';
 
+    // Close button
     var close = document.createElement('button');
     close.innerHTML = '✕';
     close.style.cssText = [
       'position:absolute;top:1rem;right:1.25rem',
       'background:rgba(255,255,255,0.12);border:none;color:#fff',
       'font-size:1.4rem;width:2.4rem;height:2.4rem;border-radius:50%',
-      'cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center'
+      'cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;z-index:1'
     ].join(';');
+
+    // Prev / Next arrow buttons
+    function arrowBtn(html, side) {
+      var btn = document.createElement('button');
+      btn.innerHTML = html;
+      btn.style.cssText = [
+        'position:absolute;top:50%;transform:translateY(-50%)',
+        side + ':1rem',
+        'background:rgba(255,255,255,0.12);border:none;color:#fff',
+        'font-size:1.6rem;width:2.8rem;height:2.8rem;border-radius:50%',
+        'cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1'
+      ].join(';');
+      return btn;
+    }
+    var prevBtn = arrowBtn('‹', 'left');
+    var nextBtn = arrowBtn('›', 'right');
+
+    // Counter label
+    var counter = document.createElement('div');
+    counter.style.cssText = 'position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.5);font-size:.8rem;letter-spacing:.05em';
 
     lightbox.appendChild(img);
     lightbox.appendChild(close);
+    lightbox.appendChild(prevBtn);
+    lightbox.appendChild(nextBtn);
+    lightbox.appendChild(counter);
     document.body.appendChild(lightbox);
 
     function closeLightbox() {
       lightbox.style.display = 'none';
       img.src = '';
+      lbImages = [];
     }
-    lightbox.addEventListener('click', closeLightbox);
-    close.addEventListener('click', function (e) { e.stopPropagation(); closeLightbox(); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeLightbox();
+
+    function showAt(idx) {
+      if (!lbImages.length) return;
+      lbIndex = (idx + lbImages.length) % lbImages.length;
+      img.style.opacity = '0';
+      setTimeout(function() {
+        img.src = lbImages[lbIndex].url;
+        img.alt = lbImages[lbIndex].alt || '';
+        img.style.opacity = '1';
+        counter.textContent = (lbIndex + 1) + ' / ' + lbImages.length;
+        prevBtn.style.display = lbImages.length > 1 ? 'flex' : 'none';
+        nextBtn.style.display = lbImages.length > 1 ? 'flex' : 'none';
+      }, 80);
+    }
+
+    lightbox.addEventListener('click', function(e) {
+      if (e.target === lightbox) closeLightbox();
     });
+    close.addEventListener('click', function(e) { e.stopPropagation(); closeLightbox(); });
+    prevBtn.addEventListener('click', function(e) { e.stopPropagation(); showAt(lbIndex - 1); });
+    nextBtn.addEventListener('click', function(e) { e.stopPropagation(); showAt(lbIndex + 1); });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+      if (lightbox.style.display === 'none') return;
+      if (e.key === 'Escape')      closeLightbox();
+      if (e.key === 'ArrowLeft')   showAt(lbIndex - 1);
+      if (e.key === 'ArrowRight')  showAt(lbIndex + 1);
+    });
+
+    // Touch swipe navigation
+    var touchStartX = 0;
+    lightbox.addEventListener('touchstart', function(e) {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', function(e) {
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) < 40) return; // too small — tap to close
+      if (dx < 0) showAt(lbIndex + 1); // swipe left → next
+      else         showAt(lbIndex - 1); // swipe right → prev
+    }, { passive: true });
+
+    // Expose showAt so openLightbox can call it
+    lightbox._showAt = showAt;
+    lightbox._close  = closeLightbox;
   }
 
-  function openLightbox(url, alt) {
+  function openLightbox(url, alt, images) {
     initLightbox();
-    var img = lightbox.querySelector('img');
-    img.src = url;
-    img.alt = alt || '';
+    lbImages = images || [{ url: url, alt: alt }];
+    lbIndex  = lbImages.findIndex(function(i) { return i.url === url; });
+    if (lbIndex < 0) lbIndex = 0;
     lightbox.style.display = 'flex';
+    lightbox._showAt(lbIndex);
   }
 
   /* ── card builders ────────────────────────────────────── */
@@ -313,10 +381,17 @@
       initLightbox();
       var container = el.querySelector('.' + wrapClass);
 
-      el.querySelectorAll('[data-lightbox]').forEach(function (card) {
+      // Build full image list for swipe navigation
+      var allCards = el.querySelectorAll('[data-lightbox]');
+      var imageList = [];
+      allCards.forEach(function(card) {
+        imageList.push({ url: card.getAttribute('data-lightbox'), alt: card.getAttribute('data-label') || '' });
+      });
+
+      allCards.forEach(function (card) {
         card.addEventListener('click', function () {
           if (dragHappened) { dragHappened = false; return; }
-          openLightbox(card.getAttribute('data-lightbox'), card.getAttribute('data-label'));
+          openLightbox(card.getAttribute('data-lightbox'), card.getAttribute('data-label'), imageList);
         });
       });
 

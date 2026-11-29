@@ -1484,7 +1484,7 @@ footer {
 .gallery-card {
   background: none;
   border: none;
-  border-radius: 12px;
+  border-radius: 0;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   position: relative;

@@ -2294,3 +2294,91 @@ footer {
     background: rgba(255, 255, 255, 0.99);
   }
 }
+
+/* ============================================================
+   PHONE LAYOUT — comprehensive mobile improvements
+   Target: iOS & Android phones (≤ 768px)
+   ============================================================ */
+
+@media (max-width: 768px) {
+  /* --- Sections: cut vertical padding in half --- */
+  .section { padding: 3.5rem 1.25rem; }
+  .section-header { margin-bottom: 2rem; }
+  .section-title { font-size: clamp(1.6rem, 6vw, 2rem); }
+  .section-desc { font-size: 0.95rem; }
+  .section-tag { font-size: 0.65rem; }
+
+  /* --- Hero: tighten spacing, scale title for small screens --- */
+  .hero { padding: 5.5rem 1.25rem 3rem; }
+  .hero-title { font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.15; }
+  .hero-desc { font-size: 1rem; max-width: 100%; margin-bottom: 1.75rem; }
+  .hero-buttons { gap: 0.75rem; flex-wrap: wrap; }
+  .hero-stats {
+    margin-top: 1.75rem;
+    gap: 1.25rem 2rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat-num { font-size: 1.6rem; }
+
+  /* --- Services: single column on phones --- */
+  .services-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+  /* --- Pricing: single column on phones --- */
+  .pricing-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+  /* --- About / Team grids --- */
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+  /* --- Gallery grids: 2 columns (comfortable on most phones) --- */
+  .console-gallery-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+  /* --- Container: ensure no content bleeds to edge --- */
+  .container { width: 100%; }
+
+  /* --- Navbar: reduce horizontal padding --- */
+  .navbar { padding: 0.9rem 1.25rem; }
+
+  /* --- Footer: tighten up --- */
+  footer { padding: 3rem 1.25rem 1.5rem; }
+  .footer-bottom { font-size: 0.75rem; }
+}
+
+@media (max-width: 480px) {
+  /* Extra-small phones (iPhone SE, Galaxy A series, 360px) */
+  .section { padding: 2.75rem 1rem; }
+  .section-header { margin-bottom: 1.5rem; }
+  .section-title { font-size: 1.5rem; }
+
+  /* Hero buttons — stack vertically and fill width */
+  .hero-buttons { flex-direction: column; gap: 0.65rem; }
+  .hero-buttons .btn { width: 100%; text-align: center; justify-content: center; }
+
+  /* Hero stats — wrap to 2 columns */
+  .hero-stats { gap: 1rem 1.5rem; }
+  .hero-stat-num { font-size: 1.4rem; }
+  .hero-stat-label { font-size: 0.65rem; }
+
+  /* Services & pricing — always 1 column */
+  .services-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+
+  /* Team grid — 1 column on tiny phones */
+  .team-grid { grid-template-columns: 1fr; }
+
+  /* Repair gallery — already 1 col at 600px; keep */
+  /* Console gallery — 1 column on tiny phones */
+  .console-gallery-grid { grid-template-columns: 1fr; }
+
+  /* Tracking box */
+  .tracking-box { padding: 1.5rem 1rem; }
+  .tracking-input-wrap { flex-direction: column; gap: 0.75rem; }
+  .tracking-input-wrap input { width: 100%; }
+  .tracking-input-wrap button { width: 100%; }
+
+  /* Navbar */
+  .navbar { padding: 0.8rem 1rem; }
+  .nav-logo { font-size: 1rem; }
+  .nav-logo .logo-icon { width: 28px; height: 28px; font-size: 0.85rem; }
+}

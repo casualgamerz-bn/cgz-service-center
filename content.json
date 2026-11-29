@@ -233,42 +233,42 @@
         "name": "Ahmad Razif",
         "role": "PS5 Repair · BSB",
         "initials": "AR",
-        "visible": true
+        "visible": false
       },
       {
         "text": "Got my gaming laptop screen replaced. The screen looks perfect — you'd never know it was replaced. Great pricing too!",
         "name": "Sarah Lim",
         "role": "Laptop Screen · Bandar",
         "initials": "SL",
-        "visible": true
+        "visible": false
       },
       {
         "text": "They built my entire gaming PC from scratch. Immaculate cable management and walked me through every part choice.",
         "name": "Daniel Jayden",
         "role": "Custom Build · Seria",
         "initials": "DJ",
-        "visible": true
+        "visible": false
       },
       {
         "text": "Fixed my Switch Joycon drift for good with Hall effect sensors. No more drift issues after 6 months — absolutely worth it!",
         "name": "Muhd Bukhari",
         "role": "Switch Joycon · Tutong",
         "initials": "MB",
-        "visible": true
+        "visible": false
       },
       {
         "text": "Recovered 5 years of photos from a water-damaged laptop. I was in tears. These guys are miracle workers!",
         "name": "Linda Tan",
         "role": "Data Recovery · BSB",
         "initials": "LT",
-        "visible": true
+        "visible": false
       },
       {
         "text": "Had an Xbox Series X with HDMI issues. Fixed within 24 hours and it's been working perfectly ever since. Highly recommend!",
         "name": "Khairul Rizal",
         "role": "Xbox Repair · Gadong",
         "initials": "KR",
-        "visible": true
+        "visible": false
       }
     ]
   },

@@ -585,7 +585,7 @@
       "pc_games": {
         "tag": "PC Gaming",
         "title": "Top <span class='highlight'>PC Games</span> Right Now",
-        "desc": "Must-play titles on PC — upload cover art to images/latest-games/ and they appear here too.",
+        "desc": "Must-play titles on PC.",
         "visible": true
       },
       "consoles_gallery": {

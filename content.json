@@ -592,7 +592,7 @@
         "tag": "Hardware",
         "title": "Consoles <span class='highlight'>Gallery</span>",
         "desc": "PlayStation, Xbox, Nintendo & more.",
-        "visible": true
+        "visible": false
       },
       "new_games": {
         "tag": "Just Released",

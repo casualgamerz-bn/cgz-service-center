@@ -660,7 +660,7 @@
         "tag": "Community Love",
         "title": "Customer <span class='highlight'>Reviews</span>",
         "desc": "",
-        "visible": true
+        "visible": false
       }
     },
     "services": {

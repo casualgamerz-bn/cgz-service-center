@@ -555,7 +555,7 @@
       "workshop": {
         "tag": "Workshop Snapshots",
         "title": "Inside the <span class='highlight'>Repair Lab</span>",
-        "desc": "Real repairs. Real results. Upload any photo to images/workshop/ on GitHub to add it here.",
+        "desc": "Real repairs. Real results.",
         "visible": true
       },
       "about_teaser": {

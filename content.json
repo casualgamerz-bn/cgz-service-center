@@ -579,7 +579,7 @@
       "latest_games": {
         "tag": "Just Dropped",
         "title": "Latest <span class='highlight'>Released Games</span>",
-        "desc": "Freshest titles across all platforms — upload cover art to images/latest-games/ on GitHub.",
+        "desc": "Freshest titles across all platforms.",
         "visible": true
       },
       "pc_games": {

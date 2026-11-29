@@ -692,7 +692,7 @@
         "tag": "Build Services",
         "title": "🔨 Custom PC <span class='highlight'>Builds</span>",
         "desc": "",
-        "visible": true
+        "visible": false
       },
       "accessories": {
         "tag": "Peripherals & Controllers",

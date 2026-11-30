@@ -496,7 +496,11 @@
         document.getElementById('psLiveMonthlyGrid').innerHTML = '';
         return;
       }
-      fetch(sheetsUrl + '?action=getPsPlus', { credentials: 'omit' })
+      fetch(sheetsUrl, {
+        method: 'POST',
+        credentials: 'omit',
+        body: JSON.stringify({ action: 'getPsPlus' })
+      })
         .then(function(r) { return r.json(); })
         .then(function(d) { renderPsLive(d); })
         .catch(function(err) {

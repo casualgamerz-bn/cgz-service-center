@@ -288,6 +288,33 @@ function doPost(e) {
       return corsOutput({ ok: true });
     }
 
+    // ── PS+ Live Games (also handled via POST) ───────────────────────────
+    if (action === 'getPsPlus') {
+      var psCache2 = CacheService.getScriptCache();
+      var psCached2 = psCache2.get('psplus_v3');
+      if (psCached2) return corsOutput(JSON.parse(psCached2));
+      // Delegate to doGet logic by re-using the same cache key path
+      var fetchOpts2 = { muteHttpExceptions: true, followRedirects: true,
+        headers: { 'User-Agent': 'Mozilla/5.0', 'Accept': 'text/html,*/*', 'Accept-Language': 'en-US,en;q=0.5' } };
+      var psHtml2 = '';
+      try { psHtml2 = UrlFetchApp.fetch('https://www.playstation.com/en-us/ps-plus/whats-new/', fetchOpts2).getContentText(); }
+      catch(fe2) { return corsOutput({ ok: false, error: 'Fetch failed: ' + fe2.message }); }
+      var getImg = function(u) { try { var p = UrlFetchApp.fetch(u, fetchOpts2).getContentText(); var m = p.match(/property="og:image"\s+content="([^"]+)"/)||p.match(/content="([^"]+)"\s+property="og:image"/); return m?m[1]:''; } catch(e){ return ''; } };
+      var monthly2 = []; var mTxt = psHtml2;
+      var gIdx = psHtml2.indexOf('Grow your library'), tIdx = psHtml2.search(/Game\s+Trials/);
+      if (gIdx > -1) mTxt = psHtml2.slice(gIdx, tIdx > gIdx ? tIdx : psHtml2.length);
+      var mRe2 = /###\s+([^\n\r]+)[\n\r]+([\s\S]*?)\[Find out more\]\((https:\/\/www\.playstation\.com\/en-us\/games\/[^)]+)\)/g, mM;
+      while ((mM = mRe2.exec(mTxt)) !== null) monthly2.push({ title:mM[1].trim(), desc:mM[2].replace(/[\n\r]+/g,' ').replace(/\s{2,}/g,' ').trim().slice(0,280), url:mM[3].trim(), img:'' });
+      monthly2.forEach(function(g){ g.img = getImg(g.url); });
+      var catalog2 = []; var cTxt2 = '';
+      var cS2 = psHtml2.search(/##\s+Game\s+Catalog/), cE2 = psHtml2.search(/##\s+Game\s+Trials/);
+      if (cS2 > -1) cTxt2 = psHtml2.slice(cS2, cE2 > cS2 ? cE2 : psHtml2.length);
+      var cRe2 = /###\s+([^\n\r]+)[\n\r]+([\s\S]*?)\[(?:Find out more|Learn more)\]\((https:\/\/www\.playstation\.com\/en-us\/games\/[^)]+)\)/g, cM2;
+      while ((cM2 = cRe2.exec(cTxt2)) !== null) { var aM = cM2[2].match(/Available\s+([A-Z][a-z]+ \d+)/); catalog2.push({ title:cM2[1].trim(), desc:cM2[2].replace(/[\n\r]+/g,' ').replace(/\s{2,}/g,' ').trim().slice(0,240), avail:aM?aM[0]:'', url:cM2[3].trim(), img:'' }); }
+      var r2 = { ok:true, monthly:monthly2, catalog:catalog2, updated:new Date().toISOString() };
+      psCache2.put('psplus_v3', JSON.stringify(r2), 7200);
+      return corsOutput(r2);
+    }
     return corsOutput({ ok: false, error: 'Unknown action: ' + action });
   } catch (err) {
     return corsOutput({ ok: false, error: err.message });

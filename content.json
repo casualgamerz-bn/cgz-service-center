@@ -13,7 +13,11 @@
     "hours_weekday_label": "Monday – Saturday",
     "hours_weekday_time": "6:00 AM – 10:00 PM",
     "hours_weekend_label": "Sunday",
-    "hours_weekend_time": "12:00 PM – 10:00 PM"
+    "hours_weekend_time": "12:00 PM – 10:00 PM",
+    "social_facebook": "",
+    "social_instagram": "",
+    "social_tiktok": "",
+    "social_whatsapp": "https://wa.me/6738698291"
   },
   "home": {
     "rawg_api_key": "",

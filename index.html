@@ -99,7 +99,8 @@
 
   <!-- MARQUEE BRANDS -->
   <div style="overflow:hidden; border-top:1px solid rgba(0,245,255,0.1); border-bottom:1px solid rgba(0,245,255,0.1); background:rgba(0,245,255,0.03); padding:1rem 0;">
-    <div style="display:flex; gap:3rem; align-items:center; white-space:nowrap; animation:marqueeScroll 18s linear infinite;">
+    <div style="display:flex; gap:3rem; align-items:center; white-space:nowrap; animation:marqueeScroll 24s linear infinite; will-change:transform;">
+      <!-- set 1 -->
       <span style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.2em;color:var(--text-secondary);">🎮 PlayStation</span>
       <span style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.2em;color:var(--text-secondary);">🟩 Xbox</span>
       <span style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.2em;color:var(--text-secondary);">🔴 Nintendo Switch</span>
@@ -108,14 +109,19 @@
       <span style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.2em;color:var(--text-secondary);">🖥️ iMac</span>
       <span style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.2em;color:var(--text-secondary);">🎮 Steam Deck</span>
       <span style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.2em;color:var(--text-secondary);">📱 ROG Ally</span>
+      <!-- set 2 — exact duplicate so -50% lands back at start seamlessly -->
       <span style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.2em;color:var(--text-secondary);">🎮 PlayStation</span>
       <span style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.2em;color:var(--text-secondary);">🟩 Xbox</span>
       <span style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.2em;color:var(--text-secondary);">🔴 Nintendo Switch</span>
       <span style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.2em;color:var(--text-secondary);">💻 Windows PC</span>
+      <span style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.2em;color:var(--text-secondary);">🍎 MacBook</span>
+      <span style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.2em;color:var(--text-secondary);">🖥️ iMac</span>
+      <span style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.2em;color:var(--text-secondary);">🎮 Steam Deck</span>
+      <span style="font-family:var(--font-display);font-size:0.75rem;letter-spacing:0.2em;color:var(--text-secondary);">📱 ROG Ally</span>
     </div>
   </div>
   <style>
-    @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   </style>
 
   <!-- SERVICES OVERVIEW -->

@@ -275,6 +275,13 @@
     });
   }
 
+  /* ── HOMEPAGE — PS+ Game Library (admin-managed via content.json) ── */
+  function renderPsPlus(content) {
+    if (!content.psplus) return;
+    // Store for inline scripts that need it
+    window._CGZ_PSPLUS = content.psplus;
+  }
+
   /* ── master apply ── */
   function apply(content) {
     window.cgzContent = content; // expose for other scripts (e.g. top-games.js)
@@ -289,6 +296,9 @@
     renderAboutTeamCards(content);
     renderAboutReviewCards(content);
     renderCustomSections(content);
+    renderPsPlus(content);
+    // Notify other scripts that content is ready
+    document.dispatchEvent(new CustomEvent('cgzContentReady', { detail: content }));
   }
 
   function load(url) {

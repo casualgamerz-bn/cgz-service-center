@@ -444,6 +444,11 @@
         <span class="s-icon">🗄️</span> Database Manager
       </div>
 
+      <div class="sidebar-label">Content</div>
+      <div class="sidebar-item" onclick="showSection('psplus')">
+        <span class="s-icon">🎮</span> PS+ Library
+      </div>
+
       <div class="sidebar-label">Quick Links</div>
       <div class="sidebar-item" onclick="window.open('repair.html','_blank')">
         <span class="s-icon">➕</span> New Repair
@@ -687,6 +692,192 @@
             <button class="xbtn xbtn-reset" onclick="confirmFullReset()">💥 Reset Entire Database (Repairs + Site Content)</button>
           </div>
         </div>
+      </div>
+
+      <!-- ══ PS+ LIBRARY ══ -->
+      <div id="sec-psplus" class="admin-section">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h1 style="font-size:1.8rem; margin-bottom:0.25rem;">PS+ <span class="highlight">Game Library</span></h1>
+            <p style="color:var(--text-secondary); font-size:0.88rem;">Manage which games appear in the PS+ section on the homepage. Changes are applied to <code>content.json</code> — save the JSON below and push to GitHub.</p>
+          </div>
+        </div>
+
+        <!-- Info box -->
+        <div style="background:linear-gradient(135deg,rgba(0,80,200,0.15),rgba(0,40,120,0.2)); border:1px solid rgba(0,120,255,0.3); border-radius:12px; padding:1.25rem 1.5rem; margin-bottom:2rem; font-size:0.88rem; color:var(--text-secondary);">
+          <strong style="color:#6fa3ef;">📋 How to update PS+ games:</strong><br>
+          1. Add or remove games using the forms below<br>
+          2. Click <strong>"Generate JSON"</strong> to preview the update<br>
+          3. Copy the JSON and ask Claude to apply it to <code>content.json</code>, or edit the file directly and <code>git push</code>
+        </div>
+
+        <!-- Updated field -->
+        <div style="background:var(--gradient-card); border:var(--border-glow); border-radius:14px; padding:1.5rem; margin-bottom:1.5rem;">
+          <h3 style="font-size:1rem; margin-bottom:1rem;">📅 Month Label</h3>
+          <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+            <input type="text" id="psUpdatedInput" placeholder="e.g. December 2025"
+              style="flex:1; min-width:200px; padding:0.65rem 1rem; background:rgba(255,255,255,0.05); border:1px solid rgba(0,245,255,0.2); border-radius:8px; color:var(--text-primary); font-family:var(--font-body); font-size:0.9rem; outline:none;">
+            <span style="color:var(--text-secondary); font-size:0.82rem;">Shown as "Last updated:" on the homepage</span>
+          </div>
+        </div>
+
+        <!-- Monthly games -->
+        <div style="background:var(--gradient-card); border:var(--border-glow); border-radius:14px; padding:1.5rem; margin-bottom:1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.75rem;">
+            <h3 style="font-size:1rem;">🎁 Monthly Free Games <span style="color:var(--neon-cyan); font-size:0.75rem; font-family:var(--font-display);">(PS+ Essential)</span></h3>
+            <button onclick="addPsGame('monthly')"
+              style="padding:0.5rem 1.1rem; background:rgba(0,245,255,0.12); border:1px solid rgba(0,245,255,0.3); border-radius:8px; color:var(--neon-cyan); font-family:var(--font-display); font-size:0.75rem; cursor:pointer; letter-spacing:0.05em;">
+              + ADD GAME
+            </button>
+          </div>
+          <div id="psMonthlyList" style="display:flex; flex-direction:column; gap:1rem;"></div>
+        </div>
+
+        <!-- Catalog games -->
+        <div style="background:var(--gradient-card); border:var(--border-glow); border-radius:14px; padding:1.5rem; margin-bottom:1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.75rem;">
+            <h3 style="font-size:1rem;">📚 Catalog Highlights <span style="color:#a78bfa; font-size:0.75rem; font-family:var(--font-display);">(PS+ Extra/Premium)</span></h3>
+            <button onclick="addPsGame('catalog')"
+              style="padding:0.5rem 1.1rem; background:rgba(167,139,250,0.12); border:1px solid rgba(167,139,250,0.3); border-radius:8px; color:#a78bfa; font-family:var(--font-display); font-size:0.75rem; cursor:pointer; letter-spacing:0.05em;">
+              + ADD GAME
+            </button>
+          </div>
+          <div id="psCatalogList" style="display:flex; flex-direction:column; gap:1rem;"></div>
+        </div>
+
+        <!-- Generate JSON -->
+        <div style="background:var(--gradient-card); border:var(--border-glow); border-radius:14px; padding:1.5rem; margin-bottom:1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.75rem;">
+            <h3 style="font-size:1rem;">📋 Generated JSON</h3>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <button onclick="generatePsJson()"
+                style="padding:0.5rem 1.1rem; background:rgba(57,255,20,0.12); border:1px solid rgba(57,255,20,0.3); border-radius:8px; color:#39ff14; font-family:var(--font-display); font-size:0.75rem; cursor:pointer; letter-spacing:0.05em;">
+                ⚙️ GENERATE
+              </button>
+              <button onclick="copyPsJson()"
+                style="padding:0.5rem 1.1rem; background:rgba(0,245,255,0.12); border:1px solid rgba(0,245,255,0.3); border-radius:8px; color:var(--neon-cyan); font-family:var(--font-display); font-size:0.75rem; cursor:pointer; letter-spacing:0.05em;">
+                📋 COPY
+              </button>
+            </div>
+          </div>
+          <textarea id="psJsonOutput" readonly rows="12"
+            style="width:100%; background:rgba(0,0,0,0.3); border:1px solid rgba(0,245,255,0.15); border-radius:8px; color:#a0cfff; font-family:monospace; font-size:0.82rem; padding:1rem; resize:vertical; outline:none; box-sizing:border-box;"
+            placeholder='Click "Generate" to preview the content.json "psplus" block…'></textarea>
+          <p id="psCopyMsg" style="display:none; color:#39ff14; font-size:0.82rem; margin-top:0.5rem; font-family:var(--font-display);">✅ Copied to clipboard!</p>
+        </div>
+
+        <script>
+        (function() {
+          // ── PS+ Admin state ───────────────────────────────
+          var _psData = { updated: '', monthly: [], catalog: [] };
+
+          function makeGameRow(list, type, idx) {
+            var g = list[idx];
+            var color = type === 'monthly' ? 'rgba(0,245,255,0.1)' : 'rgba(167,139,250,0.08)';
+            var border = type === 'monthly' ? 'rgba(0,245,255,0.2)' : 'rgba(167,139,250,0.2)';
+            return '<div style="background:' + color + '; border:1px solid ' + border + '; border-radius:10px; padding:1rem;" id="psrow-' + type + '-' + idx + '">' +
+              '<div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:0.75rem;">' +
+                '<div><label style="font-size:0.72rem; color:var(--text-secondary); display:block; margin-bottom:0.3rem;">GAME TITLE *</label>' +
+                '<input type="text" value="' + (g.title||'').replace(/"/g,'&quot;') + '" oninput="updatePsGame(\'' + type + '\',' + idx + ',\'title\',this.value)" placeholder="e.g. God of War Ragnarök"' +
+                ' style="width:100%; padding:0.5rem 0.75rem; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:6px; color:var(--text-primary); font-family:var(--font-body); font-size:0.85rem; outline:none; box-sizing:border-box;"></div>' +
+                '<div><label style="font-size:0.72rem; color:var(--text-secondary); display:block; margin-bottom:0.3rem;">PS STORE URL</label>' +
+                '<input type="url" value="' + (g.url||'').replace(/"/g,'&quot;') + '" oninput="updatePsGame(\'' + type + '\',' + idx + ',\'url\',this.value)" placeholder="https://store.playstation.com/…"' +
+                ' style="width:100%; padding:0.5rem 0.75rem; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:6px; color:var(--text-primary); font-family:var(--font-body); font-size:0.85rem; outline:none; box-sizing:border-box;"></div>' +
+              '</div>' +
+              '<div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:0.75rem;">' +
+                '<div><label style="font-size:0.72rem; color:var(--text-secondary); display:block; margin-bottom:0.3rem;">COVER IMAGE URL</label>' +
+                '<input type="url" value="' + (g.img||'').replace(/"/g,'&quot;') + '" oninput="updatePsGame(\'' + type + '\',' + idx + ',\'img\',this.value)" placeholder="https://…/cover.jpg"' +
+                ' style="width:100%; padding:0.5rem 0.75rem; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:6px; color:var(--text-primary); font-family:var(--font-body); font-size:0.85rem; outline:none; box-sizing:border-box;"></div>' +
+                '<div><label style="font-size:0.72rem; color:var(--text-secondary); display:block; margin-bottom:0.3rem;">DESCRIPTION</label>' +
+                '<input type="text" value="' + (g.desc||'').replace(/"/g,'&quot;') + '" oninput="updatePsGame(\'' + type + '\',' + idx + ',\'desc\',this.value)" placeholder="Short description…"' +
+                ' style="width:100%; padding:0.5rem 0.75rem; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:6px; color:var(--text-primary); font-family:var(--font-body); font-size:0.85rem; outline:none; box-sizing:border-box;"></div>' +
+              '</div>' +
+              '<button onclick="removePsGame(\'' + type + '\',' + idx + ')"' +
+              ' style="padding:0.3rem 0.8rem; background:rgba(255,0,80,0.12); border:1px solid rgba(255,0,80,0.3); border-radius:6px; color:#ff5080; font-size:0.75rem; cursor:pointer;">🗑 Remove</button>' +
+            '</div>';
+          }
+
+          function renderPsList(type) {
+            var list = type === 'monthly' ? _psData.monthly : _psData.catalog;
+            var el = document.getElementById('ps' + (type === 'monthly' ? 'Monthly' : 'Catalog') + 'List');
+            if (!el) return;
+            if (list.length === 0) {
+              el.innerHTML = '<p style="color:var(--text-secondary); font-size:0.85rem; padding:0.5rem 0;">No games added yet. Click "+ ADD GAME" to begin.</p>';
+              return;
+            }
+            var html = '';
+            for (var i = 0; i < list.length; i++) html += makeGameRow(list, type, i);
+            el.innerHTML = html;
+          }
+
+          window.addPsGame = function(type) {
+            var list = type === 'monthly' ? _psData.monthly : _psData.catalog;
+            list.push({ title: '', desc: '', url: '', img: '' });
+            renderPsList(type);
+          };
+
+          window.removePsGame = function(type, idx) {
+            var list = type === 'monthly' ? _psData.monthly : _psData.catalog;
+            list.splice(idx, 1);
+            renderPsList(type);
+          };
+
+          window.updatePsGame = function(type, idx, field, val) {
+            var list = type === 'monthly' ? _psData.monthly : _psData.catalog;
+            if (list[idx]) list[idx][field] = val;
+          };
+
+          window.generatePsJson = function() {
+            var updEl = document.getElementById('psUpdatedInput');
+            if (updEl) _psData.updated = updEl.value.trim();
+            var out = document.getElementById('psJsonOutput');
+            if (out) out.value = JSON.stringify({ psplus: _psData }, null, 2);
+          };
+
+          window.copyPsJson = function() {
+            var out = document.getElementById('psJsonOutput');
+            if (!out || !out.value) { generatePsJson(); }
+            var out2 = document.getElementById('psJsonOutput');
+            if (!out2 || !out2.value) return;
+            navigator.clipboard.writeText(out2.value).then(function() {
+              var msg = document.getElementById('psCopyMsg');
+              if (msg) { msg.style.display = ''; setTimeout(function(){ msg.style.display = 'none'; }, 2500); }
+            });
+          };
+
+          // Load current data from content.json when section becomes visible
+          function initPsSection() {
+            if (window.cgzContent && window.cgzContent.psplus) {
+              var ps = window.cgzContent.psplus;
+              _psData.updated = ps.updated || '';
+              _psData.monthly = JSON.parse(JSON.stringify(ps.monthly || []));
+              _psData.catalog = JSON.parse(JSON.stringify(ps.catalog || []));
+            }
+            var updEl = document.getElementById('psUpdatedInput');
+            if (updEl) updEl.value = _psData.updated;
+            renderPsList('monthly');
+            renderPsList('catalog');
+          }
+
+          // Hook into showSection to init when PS+ tab is opened
+          var _origShow = window.showSection;
+          window.showSection = function(name) {
+            if (typeof _origShow === 'function') _origShow(name);
+            if (name === 'psplus') {
+              // Small delay to let DOM settle
+              setTimeout(initPsSection, 50);
+            }
+          };
+
+          // Also init if cgzContent arrives after page load
+          document.addEventListener('cgzContentReady', function() {
+            if (document.getElementById('sec-psplus') &&
+                document.getElementById('sec-psplus').classList.contains('active')) {
+              initPsSection();
+            }
+          });
+        })();
+        </script>
       </div>
 
     </main>

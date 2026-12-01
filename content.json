@@ -548,6 +548,18 @@
       ]
     }
   ],
+  "psplus": {
+    "updated": "December 2025",
+    "monthly": [
+      {
+        "title": "Sample Monthly Game",
+        "desc": "Replace this with the real monthly PS+ game via Admin → PS+ Library.",
+        "url": "https://www.playstation.com/en-us/ps-plus/whats-new/",
+        "img": ""
+      }
+    ],
+    "catalog": []
+  },
   "sections": {
     "home": {
       "services": {
@@ -576,8 +588,8 @@
       },
       "psplus_live": {
         "tag": "PlayStation",
-        "title": "<span style='color:#6fa3ef;'>PS+</span> <span class='highlight'>Live Game Library</span>",
-        "desc": "Real-time data pulled directly from Sony PlayStation — updated automatically every 2 hours.",
+        "title": "<span style='color:#6fa3ef;'>PS+</span> <span class='highlight'>Game Library</span>",
+        "desc": "Current PS+ games curated by our team — updated every month. Essential · Extra · Premium",
         "visible": true
       },
       "latest_games": {

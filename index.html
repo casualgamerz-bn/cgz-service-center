@@ -297,7 +297,7 @@
 
       <!-- Footer stamp -->
       <p id="psLiveUpdated" style="text-align:center;color:var(--text-secondary);font-size:0.72rem;margin-top:1.5rem;opacity:0.6;display:none;">
-        Last fetched: <span id="psLiveUpdatedAt">—</span>
+        Last updated: <span id="psLiveUpdatedAt">—</span>
       </p>
     </div>
   </section>
@@ -482,35 +482,45 @@
 
       // Last-updated stamp
       if (data.updated) {
-        var d = new Date(data.updated);
-        document.getElementById('psLiveUpdatedAt').textContent = d.toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+        var updStr = data.updated;
+        try {
+          var d = new Date(data.updated);
+          if (!isNaN(d.getTime())) updStr = d.toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+        } catch(e) {}
+        document.getElementById('psLiveUpdatedAt').textContent = updStr;
         document.getElementById('psLiveUpdated').style.display = '';
       }
     }
 
     function loadPsLive() {
-      var sheetsUrl = window._SHEETS_URL || '';
-      if (!sheetsUrl || sheetsUrl.includes('YOUR_')) {
-        document.getElementById('psLiveError').style.display = '';
-        document.getElementById('psLiveErrorMsg').textContent = 'GAS URL not configured — see js/sheets-config.js';
-        document.getElementById('psLiveMonthlyGrid').innerHTML = '';
-        return;
-      }
-      fetch(sheetsUrl, {
-        method: 'POST',
-        credentials: 'omit',
-        body: JSON.stringify({ action: 'getPsPlus' })
-      })
-        .then(function(r) { return r.json(); })
-        .then(function(d) { renderPsLive(d); })
-        .catch(function(err) {
-          document.getElementById('psLiveMonthlyGrid').innerHTML = '';
+      // PS+ games are now managed from Admin → PS+ Library (no GAS fetch needed)
+      function renderFromContent(c) {
+        var ps = c && c.psplus;
+        if (ps) {
+          renderPsLive({
+            ok: true,
+            monthly: ps.monthly || [],
+            catalog: ps.catalog || [],
+            updated: ps.updated || ''
+          });
+        } else {
           document.getElementById('psLiveError').style.display = '';
-          document.getElementById('psLiveErrorMsg').textContent = 'Network error: ' + err.message;
-        });
+          document.getElementById('psLiveErrorMsg').textContent = 'PS+ games not configured — set them via Admin → PS+ Library.';
+          document.getElementById('psLiveMonthlyGrid').innerHTML = '';
+        }
+      }
+
+      // If content-loader already finished, use it immediately
+      if (window.cgzContent) {
+        renderFromContent(window.cgzContent);
+      } else {
+        // Wait for content-loader to finish fetching content.json
+        document.addEventListener('cgzContentReady', function(ev) {
+          renderFromContent(ev.detail);
+        }, { once: true });
+      }
     }
 
-    // Wait for window load so sheets-config.js is guaranteed to have run
     if (document.readyState === 'complete') {
       loadPsLive();
     } else {

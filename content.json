@@ -592,6 +592,12 @@
         "desc": "Current PS+ games curated by our team — updated every month. Essential · Extra · Premium",
         "visible": true
       },
+      "psplus_auto": {
+        "tag": "🤖 Auto-Fetched",
+        "title": "<span style='color:#39ff14;'>PS+</span> <span class='highlight'>Live from PlayStation</span>",
+        "desc": "Auto-fetched directly from PlayStation Network — updated every 2 hours via our server.",
+        "visible": true
+      },
       "latest_games": {
         "tag": "Just Dropped",
         "title": "Latest <span class='highlight'>Released Games</span>",

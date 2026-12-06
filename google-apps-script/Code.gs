@@ -115,84 +115,122 @@ function doGet(e) {
     }
     if (action === 'getPsPlus') {
       var psCache = CacheService.getScriptCache();
-      var psCached = psCache.get('psplus_v3');
+      var psCached = psCache.get('psplus_v5');
       if (psCached) return corsOutput(JSON.parse(psCached));
 
       var fetchOpts = {
         muteHttpExceptions: true,
         followRedirects: true,
         headers: {
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-          'Accept-Language': 'en-US,en;q=0.5'
+          'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+          'Accept': 'text/html,application/json,*/*'
         }
-      };
-
-      var psHtml = '';
-      try {
-        var psRes = UrlFetchApp.fetch('https://www.playstation.com/en-us/ps-plus/whats-new/', fetchOpts);
-        psHtml = psRes.getContentText();
-      } catch(fe) {
-        return corsOutput({ ok: false, error: 'Fetch failed: ' + fe.message });
-      }
-
-      var getOgImage = function(gameUrl) {
-        try {
-          var pg = UrlFetchApp.fetch(gameUrl, fetchOpts).getContentText();
-          var mx = pg.match(/property="og:image"\s+content="([^"]+)"/);
-          if (!mx) mx = pg.match(/content="([^"]+)"\s+property="og:image"/);
-          if (!mx) mx = pg.match(/"og:image","content":"([^"]+)"/);
-          return mx ? mx[1] : '';
-        } catch(e2) { return ''; }
       };
 
       var monthly = [];
-      var monthlyText = psHtml;
-      var growIdx  = psHtml.indexOf('Grow your library');
-      var trialIdx = psHtml.search(/Game\s+Trials/);
-      if (growIdx > -1) monthlyText = psHtml.slice(growIdx, trialIdx > growIdx ? trialIdx : psHtml.length);
-
-      var mRe = /###\s+([^\n\r]+)[\n\r]+([\s\S]*?)\[Find out more\]\((https:\/\/www\.playstation\.com\/en-us\/games\/[^)]+)\)/g;
-      var mMatch;
-      while ((mMatch = mRe.exec(monthlyText)) !== null) {
-        monthly.push({
-          title: mMatch[1].trim(),
-          desc:  mMatch[2].replace(/[\n\r]+/g, ' ').replace(/\s{2,}/g, ' ').trim().slice(0, 280),
-          url:   mMatch[3].trim(),
-          img:   ''
-        });
-      }
-      monthly.forEach(function(g) { g.img = getOgImage(g.url); });
-
       var catalog = [];
-      var catText  = '';
-      var catStart = psHtml.search(/##\s+Game\s+Catalog/);
-      var catEnd   = psHtml.search(/##\s+Game\s+Trials/);
-      if (catStart > -1) catText = psHtml.slice(catStart, catEnd > catStart ? catEnd : psHtml.length);
 
-      var cRe = /###\s+([^\n\r]+)[\n\r]+([\s\S]*?)\[(?:Find out more|Learn more)\]\((https:\/\/www\.playstation\.com\/en-us\/games\/[^)]+)\)/g;
-      var cMatch;
-      while ((cMatch = cRe.exec(catText)) !== null) {
-        var rawDesc = cMatch[2];
-        var availMatch = rawDesc.match(/Available\s+([A-Z][a-z]+ \d+)/);
-        catalog.push({
-          title: cMatch[1].trim(),
-          desc:  rawDesc.replace(/[\n\r]+/g, ' ').replace(/\s{2,}/g, ' ').trim().slice(0, 240),
-          avail: availMatch ? availMatch[0] : '',
-          url:   cMatch[3].trim(),
-          img:   ''
-        });
-      }
-      if (catalog.length === 0 && catText.length > 0) {
-        var catLinkRe = /\[([^\]|]+)\|?\s*(?:Available\s+[A-Z][a-z]+ \d+)?[^\]]*\]\((https:\/\/www\.playstation\.com\/en-us\/games\/[^)]+)\)/g;
-        var clMatch;
-        while ((clMatch = catLinkRe.exec(catText)) !== null) {
-          catalog.push({ title: clMatch[1].trim(), desc: '', avail: '', url: clMatch[2].trim(), img: '' });
+      // ── Approach 1: PlayStation Blog WordPress JSON API (no scraping needed) ──
+      try {
+        var blogRes = UrlFetchApp.fetch(
+          'https://blog.playstation.com/wp-json/wp/v2/posts' +
+          '?search=ps+plus+monthly+games&per_page=3&orderby=date&order=desc' +
+          '&_fields=id,title,content,link,date',
+          fetchOpts
+        );
+        if (blogRes.getResponseCode() === 200) {
+          var posts = JSON.parse(blogRes.getContentText());
+          // Find most recent "PS Plus Monthly Games for [Month]" post
+          var relevantPost = null;
+          for (var pi = 0; pi < posts.length; pi++) {
+            var pt = (posts[pi].title.rendered || '').toLowerCase();
+            if (pt.indexOf('monthly') > -1 || pt.indexOf('ps plus') > -1) {
+              relevantPost = posts[pi]; break;
+            }
+          }
+          if (!relevantPost && posts.length > 0) relevantPost = posts[0];
+
+          if (relevantPost) {
+            var postHtml = relevantPost.content.rendered || '';
+            var seen = {};
+
+            // Extract links to PlayStation Store product pages
+            var storeRe = /<a[^>]+href="(https:\/\/store\.playstation\.com\/[^"]+)"[^>]*>([^<]{2,80})<\/a>/g;
+            var sm;
+            while ((sm = storeRe.exec(postHtml)) !== null) {
+              var storeTitle = sm[2].replace(/&amp;/g,'&').replace(/&#\d+;/g,'').trim();
+              if (storeTitle && !seen[storeTitle] && storeTitle.length > 2) {
+                seen[storeTitle] = true;
+                monthly.push({ title: storeTitle, desc: '', url: sm[1], img: '' });
+              }
+            }
+
+            // Extract links to playstation.com/games/ pages
+            var gameRe = /<a[^>]+href="(https:\/\/www\.playstation\.com\/[a-z-]+\/games\/[^"]+)"[^>]*>([^<]{2,80})<\/a>/g;
+            var gm;
+            while ((gm = gameRe.exec(postHtml)) !== null) {
+              var gameTitle = gm[2].replace(/&amp;/g,'&').trim();
+              if (gameTitle && !seen[gameTitle] && gameTitle.length > 2) {
+                seen[gameTitle] = true;
+                monthly.push({ title: gameTitle, desc: '', url: gm[1], img: '' });
+              }
+            }
+
+            // Extract <strong> game titles inside <li> items (PS Blog common format)
+            if (monthly.length === 0) {
+              var liRe = /<li[^>]*>([\s\S]*?)<\/li>/g;
+              var lim;
+              while ((lim = liRe.exec(postHtml)) !== null) {
+                var liText = lim[1].replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&#\d+;/g,'').trim();
+                if (liText && liText.length > 3 && liText.length < 120 && !seen[liText]) {
+                  seen[liText] = true;
+                  monthly.push({ title: liText, desc: '', url: '', img: '' });
+                }
+              }
+            }
+          }
         }
+      } catch(blogErr) {
+        // Approach 1 failed — fall through to Approach 2
+      }
+
+      // ── Approach 2: Direct PlayStation page (HTML fallback) ──
+      if (monthly.length === 0) {
+        try {
+          var psRes = UrlFetchApp.fetch('https://www.playstation.com/en-us/ps-plus/whats-new/', fetchOpts);
+          var psHtml = psRes.getContentText();
+
+          // Try JSON-LD structured data first
+          var jsonLdRe = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
+          var jm;
+          while ((jm = jsonLdRe.exec(psHtml)) !== null) {
+            try {
+              var ld = JSON.parse(jm[1]);
+              var items = ld.itemListElement || (ld['@graph'] && ld['@graph'][0] && ld['@graph'][0].itemListElement) || [];
+              items.forEach(function(it) {
+                if (it.name) monthly.push({ title: it.name, desc: '', url: it.url || '', img: '' });
+              });
+            } catch(je) {}
+          }
+
+          // Fallback: look for game titles in <h2>/<h3> inside the page
+          if (monthly.length === 0) {
+            var seen2 = {};
+            var hdRe = /<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi;
+            var hm;
+            while ((hm = hdRe.exec(psHtml)) !== null) {
+              var txt = hm[1].replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim();
+              if (txt && txt.length > 3 && txt.length < 100 && !seen2[txt]) {
+                seen2[txt] = true;
+                monthly.push({ title: txt, desc: '', url: '', img: '' });
+              }
+            }
+          }
+        } catch(pageErr) {}
       }
 
       var psResult = { ok: true, monthly: monthly, catalog: catalog, updated: new Date().toISOString() };
-      psCache.put('psplus_v3', JSON.stringify(psResult), 7200);
+      psCache.put('psplus_v5', JSON.stringify(psResult), 7200);
       return corsOutput(psResult);
     }
     return corsOutput({ ok: false, error: 'Unknown action: ' + action });

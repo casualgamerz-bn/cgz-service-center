@@ -529,6 +529,148 @@
   })();
   </script>
 
+  <!-- PS+ AUTO LIVE (from GAS / PlayStation) ─────────────────────── -->
+  <section class="section" id="psplus-auto" data-section-id="home.psplus_auto" style="background:linear-gradient(180deg,rgba(0,80,10,0.09) 0%,transparent 100%);padding-top:0;">
+    <div class="container">
+      <div class="section-header fade-in" style="padding-top:2.5rem;">
+        <div class="section-tag" style="background:linear-gradient(90deg,#003a00,#006a00);border-color:#00aa0055;color:#39ff14;" data-cid="sections.home.psplus_auto.tag">🤖 Auto-Fetched</div>
+        <h2 class="section-title" data-cid="sections.home.psplus_auto.title"><span style="color:#39ff14;">PS+</span> <span class="highlight">Live from PlayStation</span></h2>
+        <p class="section-desc" data-cid="sections.home.psplus_auto.desc">Auto-fetched directly from PlayStation Network — updated every 2 hours via our server.</p>
+        <div class="glow-divider" style="background:linear-gradient(90deg,transparent,#39ff1455,transparent);"></div>
+      </div>
+
+      <!-- Auto tabs -->
+      <div class="ps-tier-tabs fade-in" id="psAutoTabs">
+        <button class="ps-tier-tab active" onclick="switchPsAutoTab(this,'monthly')">🎮 Monthly Free</button>
+        <button class="ps-tier-tab" onclick="switchPsAutoTab(this,'catalog')">📚 Game Catalogue</button>
+      </div>
+
+      <!-- Monthly Free panel -->
+      <div id="psAuto-monthly" class="psLive-panel active">
+        <div id="psAutoMonthlyGrid" class="psLive-grid">
+          <div class="psLive-skeleton"></div>
+          <div class="psLive-skeleton"></div>
+          <div class="psLive-skeleton"></div>
+        </div>
+      </div>
+
+      <!-- Game Catalogue panel -->
+      <div id="psAuto-catalog" class="psLive-panel" style="display:none;">
+        <div id="psAutoCatalogGrid" class="psLive-grid"></div>
+      </div>
+
+      <!-- Error / empty state -->
+      <div id="psAutoError" style="display:none;text-align:center;padding:2.5rem 1rem;">
+        <div style="font-size:2.5rem;margin-bottom:0.75rem;">⚙️</div>
+        <p style="color:var(--text-secondary);margin-bottom:0.4rem;" id="psAutoErrorMsg">Could not load auto PS+ data.</p>
+        <p style="color:var(--text-secondary);font-size:0.78rem;margin-bottom:1rem;">Make sure the GAS backend is deployed — check the setup guide.</p>
+        <a href="https://www.playstation.com/en-us/ps-plus/whats-new/" target="_blank" rel="noopener"
+           class="btn-secondary" style="display:inline-block;">View on PlayStation.com ↗</a>
+      </div>
+
+      <!-- Footer stamp -->
+      <p id="psAutoUpdated" style="text-align:center;color:var(--text-secondary);font-size:0.72rem;margin-top:1.5rem;opacity:0.6;display:none;">
+        Auto-fetched: <span id="psAutoUpdatedAt">—</span>
+      </p>
+    </div>
+  </section>
+
+  <script>
+  (function() {
+    function switchPsAutoTab(btn, panel) {
+      document.querySelectorAll('#psAutoTabs .ps-tier-tab').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('#psplus-auto .psLive-panel').forEach(function(p) { p.style.display = 'none'; });
+      var el = document.getElementById('psAuto-' + panel);
+      if (el) el.style.display = '';
+    }
+    window.switchPsAutoTab = switchPsAutoTab;
+
+    function buildAutoCard(g, badgeLabel) {
+      var imgHtml = g.img
+        ? '<img class="psLive-cover" src="' + g.img + '" alt="' + g.title.replace(/"/g,'&quot;') + '" loading="lazy" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'flex\'">'
+          + '<div class="psLive-cover-placeholder" style="display:none;">🎮</div>'
+        : '<div class="psLive-cover-placeholder">🎮</div>';
+      var availHtml = g.avail ? '<div class="psLive-avail">📅 ' + g.avail + '</div>' : '';
+      var descHtml  = g.desc  ? '<div class="psLive-desc">' + g.desc.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</div>' : '';
+      var badge = '<span class="psLive-tier-badge" style="background:rgba(0,100,0,0.2);border-color:rgba(0,160,0,0.4);color:#39ff14;">' + badgeLabel + '</span>';
+      return '<div class="psLive-card" style="border-color:rgba(0,120,0,0.3);">'
+        + imgHtml
+        + '<div class="psLive-body">'
+        + '  ' + badge
+        + '  <div class="psLive-title">' + g.title.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</div>'
+        + descHtml
+        + availHtml
+        + (g.url ? '<a class="psLive-link" href="' + g.url + '" target="_blank" rel="noopener" style="color:#39ff14;border-color:rgba(0,160,0,0.5);">View on PS Store ↗</a>' : '')
+        + '</div>'
+        + '</div>';
+    }
+
+    function renderPsAuto(data) {
+      var mGrid = document.getElementById('psAutoMonthlyGrid');
+      var cGrid = document.getElementById('psAutoCatalogGrid');
+      var errEl = document.getElementById('psAutoError');
+      var errMsg = document.getElementById('psAutoErrorMsg');
+
+      if (!data.ok) {
+        errEl.style.display = '';
+        errMsg.textContent = data.error || 'Could not load live PS+ data.';
+        mGrid.innerHTML = '';
+        return;
+      }
+
+      errEl.style.display = 'none';
+
+      var monthly = data.monthly || [];
+      mGrid.innerHTML = monthly.length > 0
+        ? monthly.map(function(g) { return buildAutoCard(g, '🤖 PS+ Essential'); }).join('')
+        : '<p style="color:var(--text-secondary);grid-column:1/-1;text-align:center;padding:2rem;">No monthly games found — <a href="https://www.playstation.com/en-us/ps-plus/whats-new/" target="_blank" rel="noopener" style="color:#39ff14;">check PlayStation.com ↗</a></p>';
+
+      var catalog = data.catalog || [];
+      cGrid.innerHTML = catalog.length > 0
+        ? catalog.map(function(g) { return buildAutoCard(g, '🤖 PS+ Extra/Premium'); }).join('')
+        : '<p style="color:var(--text-secondary);grid-column:1/-1;text-align:center;padding:2rem;">No catalogue games found — <a href="https://www.playstation.com/en-us/ps-plus/whats-new/" target="_blank" rel="noopener" style="color:#39ff14;">check PlayStation.com ↗</a></p>';
+
+      if (data.updated) {
+        var updStr = data.updated;
+        try {
+          var d = new Date(data.updated);
+          if (!isNaN(d.getTime())) updStr = d.toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+        } catch(e) {}
+        document.getElementById('psAutoUpdatedAt').textContent = updStr;
+        document.getElementById('psAutoUpdated').style.display = '';
+      }
+    }
+
+    function loadPsLiveAuto() {
+      var gasUrl = window._SHEETS_URL;
+      if (!gasUrl || gasUrl.indexOf('YOUR_') !== -1 || !gasUrl.trim()) {
+        document.getElementById('psAutoError').style.display = '';
+        document.getElementById('psAutoErrorMsg').textContent = 'GAS backend not set up yet — configure js/sheets-config.js and redeploy.';
+        document.getElementById('psAutoMonthlyGrid').innerHTML = '';
+        return;
+      }
+      fetch(gasUrl + '?action=getPsPlus', { credentials: 'omit' })
+        .then(function(r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function(data) { renderPsAuto(data); })
+        .catch(function(err) {
+          document.getElementById('psAutoError').style.display = '';
+          document.getElementById('psAutoErrorMsg').textContent = 'GAS fetch failed: ' + err.message;
+          document.getElementById('psAutoMonthlyGrid').innerHTML = '';
+        });
+    }
+
+    if (document.readyState === 'complete') {
+      loadPsLiveAuto();
+    } else {
+      window.addEventListener('load', loadPsLiveAuto);
+    }
+  })();
+  </script>
+
   <!-- LATEST RELEASED GAMES — auto-loads from images/latest-games/ -->
   <section class="section" style="background: rgba(255,0,128,0.02);" id="latest-games" data-section-id="home.latest_games">
     <div class="container">

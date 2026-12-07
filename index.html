@@ -575,6 +575,135 @@
     </div>
   </section>
 
+  <!-- PS+ BROWSE LINKS ─────────────────────────────────────────────── -->
+  <section class="section" id="psplus-browse" data-section-id="home.psplus_browse" style="background:linear-gradient(180deg,rgba(0,0,60,0.22) 0%,transparent 100%);padding-top:0;">
+    <div class="container">
+      <div class="section-header fade-in" style="padding-top:2.5rem;">
+        <div class="section-tag" style="background:linear-gradient(90deg,#003791,#003eab);border-color:#003eab55;color:#6fa3ef;">🎮 PlayStation Store</div>
+        <h2 class="section-title"><span style="color:#6fa3ef;">PS+</span> <span class="highlight">Game Library</span></h2>
+        <p class="section-desc">Browse the full PlayStation Plus game library directly on Sony's store — All Games, Catalogue, Classics & Monthly Free.</p>
+        <div class="glow-divider" style="background:linear-gradient(90deg,transparent,#003eab88,transparent);"></div>
+      </div>
+
+      <div class="fade-in" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-top:0.5rem;padding-bottom:2rem;">
+
+        <!-- All Games A-Z -->
+        <a href="https://www.playstation.com/en-my/ps-plus/games/?category=MONTHLY_GAMES#plus-container"
+           target="_blank" rel="noopener" class="ps-browse-card" style="text-decoration:none;">
+          <div class="ps-browse-icon" style="background:linear-gradient(135deg,#003791 0%,#1a6cff 100%);">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="38" height="38">
+              <rect x="6" y="10" width="36" height="28" rx="4" fill="white" fill-opacity="0.15" stroke="white" stroke-width="1.5"/>
+              <text x="24" y="30" text-anchor="middle" font-size="16" font-weight="900" font-family="Arial" fill="white">A-Z</text>
+            </svg>
+          </div>
+          <div class="ps-browse-label">All Games A-Z</div>
+          <div class="ps-browse-sub">Full library sorted alphabetically</div>
+          <div class="ps-browse-arrow">↗</div>
+        </a>
+
+        <!-- Game Catalogue -->
+        <a href="https://www.playstation.com/en-my/ps-plus/games/?category=GAME_CATALOG#plus-container"
+           target="_blank" rel="noopener" class="ps-browse-card" style="text-decoration:none;">
+          <div class="ps-browse-icon" style="background:linear-gradient(135deg,#4a1fa8 0%,#8b5cf6 100%);">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="38" height="38">
+              <rect x="8" y="8" width="14" height="14" rx="2" fill="white" fill-opacity="0.9"/>
+              <rect x="26" y="8" width="14" height="14" rx="2" fill="white" fill-opacity="0.7"/>
+              <rect x="8" y="26" width="14" height="14" rx="2" fill="white" fill-opacity="0.7"/>
+              <rect x="26" y="26" width="14" height="14" rx="2" fill="white" fill-opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="ps-browse-label">Game Catalogue</div>
+          <div class="ps-browse-sub">PS+ Extra &amp; Premium games</div>
+          <div class="ps-browse-arrow">↗</div>
+        </a>
+
+        <!-- Classics Catalogue -->
+        <a href="https://www.playstation.com/en-my/ps-plus/games/?category=CLASSICS_CATALOG#plus-container"
+           target="_blank" rel="noopener" class="ps-browse-card" style="text-decoration:none;">
+          <div class="ps-browse-icon" style="background:linear-gradient(135deg,#7c3800 0%,#f59e0b 100%);">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="38" height="38">
+              <circle cx="24" cy="24" r="14" stroke="white" stroke-width="2" fill="none"/>
+              <circle cx="24" cy="24" r="4" fill="white" fill-opacity="0.9"/>
+              <path d="M24 10v4M24 34v4M10 24h4M34 24h4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="ps-browse-label">Classics Catalogue</div>
+          <div class="ps-browse-sub">PS1 · PS2 · PS3 · PSP era titles</div>
+          <div class="ps-browse-arrow">↗</div>
+        </a>
+
+        <!-- Monthly Free Games -->
+        <a href="https://www.playstation.com/en-my/ps-plus/games/?category=MONTHLY_GAMES#plus-container"
+           target="_blank" rel="noopener" class="ps-browse-card" style="text-decoration:none;">
+          <div class="ps-browse-icon" style="background:linear-gradient(135deg,#064e1a 0%,#16a34a 100%);">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="38" height="38">
+              <rect x="6" y="10" width="36" height="28" rx="4" stroke="white" stroke-width="2" fill="none"/>
+              <text x="24" y="22" text-anchor="middle" font-size="9" font-weight="700" font-family="Arial" fill="white">FREE</text>
+              <text x="24" y="34" text-anchor="middle" font-size="8" font-family="Arial" fill="white" fill-opacity="0.8">THIS MONTH</text>
+            </svg>
+          </div>
+          <div class="ps-browse-label">Monthly Free Games</div>
+          <div class="ps-browse-sub">Free with PS+ Essential</div>
+          <div class="ps-browse-arrow">↗</div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <style>
+  .ps-browse-card {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px;
+    padding:1.75rem 1.25rem 1.5rem;
+    position:relative;
+    transition:transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    cursor:pointer;
+  }
+  .ps-browse-card:hover {
+    transform:translateY(-4px);
+    border-color:rgba(111,163,239,0.45);
+    background:rgba(0,55,145,0.12);
+  }
+  .ps-browse-icon {
+    width:72px;
+    height:72px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:1rem;
+    box-shadow:0 4px 20px rgba(0,0,0,0.35);
+  }
+  .ps-browse-label {
+    font-family:var(--font-display);
+    font-size:0.9rem;
+    font-weight:700;
+    color:#fff;
+    letter-spacing:0.04em;
+    margin-bottom:0.35rem;
+  }
+  .ps-browse-sub {
+    font-size:0.75rem;
+    color:var(--text-secondary);
+    line-height:1.4;
+  }
+  .ps-browse-arrow {
+    position:absolute;
+    top:1rem;
+    right:1rem;
+    font-size:0.85rem;
+    color:rgba(111,163,239,0.5);
+    transition:color 0.2s;
+  }
+  .ps-browse-card:hover .ps-browse-arrow { color:#6fa3ef; }
+  </style>
+
   <script>
   (function() {
     function switchPsAutoTab(btn, panel) {

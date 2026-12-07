@@ -634,6 +634,12 @@
         "desc": "Best-rated games across PC & consoles — updated automatically.",
         "visible": true
       },
+      "aaa_games": {
+        "tag": "💎 Blockbusters",
+        "title": "Top 5 <span style='color:#ffb300;'>Triple-A</span> <span class='highlight'>Games</span>",
+        "desc": "The biggest blockbuster titles from the world's top game studios — PC & Console.",
+        "visible": true
+      },
       "retro_games": {
         "tag": "All-Time Classics",
         "title": "Top 10 <span class='highlight'>Retro Games</span>",

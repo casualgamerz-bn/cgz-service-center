@@ -11,7 +11,7 @@
  * ─────────────────────────────────────────────────────────────────────
  */
 (function () {
-  window._SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzgLHXMDBQyXpe1zsL5bPXLtDJvgdiORT983F7d8O0NzA3W3I4bzXADTbiYEvnRzcfu/exec';
+  window._SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyOxGzHrZVSSYDi3yJvFDloIGMcAXvDWpcCoJZphK6nyNQVCPxWbtwjwXyUoAXlN4tArw/exec';
 
   if (!window._SHEETS_URL || window._SHEETS_URL.includes('YOUR_')) {
     console.warn(
@@ -23,3 +23,5 @@
     console.log('[CGZ] ✅ Google Sheets connected');
   }
 })();
+
+

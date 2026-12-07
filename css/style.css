@@ -2381,4 +2381,8 @@ footer {
   .navbar { padding: 0.8rem 1rem; }
   .nav-logo { font-size: 1rem; }
   .nav-logo .logo-icon { width: 28px; height: 28px; font-size: 0.85rem; }
+
+  /* Game cards — keep large on small phones */
+  .game-card { width: 185px; }
+  .game-card-cover { height: 150px; }
 }

@@ -1569,7 +1569,7 @@ footer {
 }
 
 .game-card {
-  width: 155px;
+  width: 220px;
   flex-shrink: 0;
   background: var(--gradient-card);
   border: var(--border-glow);
@@ -1587,7 +1587,7 @@ footer {
 }
 
 .game-card-cover {
-  height: 115px;
+  height: 180px;
   display: flex;
   align-items: center;
   justify-content: center;

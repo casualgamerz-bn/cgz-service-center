@@ -598,6 +598,12 @@
         "desc": "Auto-fetched directly from PlayStation Network — updated every 2 hours via our server.",
         "visible": true
       },
+      "psplus_browse": {
+        "tag": "🎮 PlayStation Store",
+        "title": "<span style='color:#6fa3ef;'>PS+</span> <span class='highlight'>Game Library</span>",
+        "desc": "Browse the full PlayStation Plus game library directly on Sony's store — All Games, Catalogue, Classics & Monthly Free.",
+        "visible": true
+      },
       "latest_games": {
         "tag": "Just Dropped",
         "title": "Latest <span class='highlight'>Released Games</span>",

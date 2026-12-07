@@ -445,6 +445,9 @@
       </div>
 
       <div class="sidebar-label">Content</div>
+      <div class="sidebar-item" onclick="showSection('sections')">
+        <span class="s-icon">👁️</span> Sections
+      </div>
       <div class="sidebar-item" onclick="showSection('psplus')">
         <span class="s-icon">🎮</span> PS+ Library
       </div>
@@ -692,6 +695,167 @@
             <button class="xbtn xbtn-reset" onclick="confirmFullReset()">💥 Reset Entire Database (Repairs + Site Content)</button>
           </div>
         </div>
+      </div>
+
+      <!-- ══ SECTIONS VISIBILITY ══ -->
+      <div id="sec-sections" class="admin-section">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h1 style="font-size:1.8rem; margin-bottom:0.25rem;">Site <span class="highlight">Sections</span></h1>
+            <p style="color:var(--text-secondary); font-size:0.88rem;">Toggle visibility of each section on the homepage. Changes update <code>content.json</code> — copy the output and push to GitHub to apply.</p>
+          </div>
+        </div>
+
+        <div style="background:linear-gradient(135deg,rgba(0,80,200,0.15),rgba(0,40,120,0.2)); border:1px solid rgba(0,120,255,0.3); border-radius:12px; padding:1.25rem 1.5rem; margin-bottom:2rem; font-size:0.88rem; color:var(--text-secondary);">
+          <strong style="color:#6fa3ef;">📋 How to toggle sections:</strong><br>
+          1. Use the toggles below to show or hide each section<br>
+          2. Click <strong>"Generate JSON"</strong> to preview the sections block<br>
+          3. Copy the JSON and ask Claude to apply it to <code>content.json</code>, or edit directly and <code>git push</code>
+        </div>
+
+        <!-- Home sections -->
+        <div style="background:var(--gradient-card); border:var(--border-glow); border-radius:14px; padding:1.5rem; margin-bottom:1.5rem;">
+          <h3 style="font-size:1rem; margin-bottom:1.25rem;">🏠 Homepage Sections</h3>
+          <div id="sectionsGrid" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+        </div>
+
+        <!-- Generate JSON -->
+        <div style="background:var(--gradient-card); border:var(--border-glow); border-radius:14px; padding:1.5rem; margin-bottom:1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.75rem;">
+            <h3 style="font-size:1rem;">📋 Generated JSON</h3>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <button onclick="generateSectionsJson()"
+                style="padding:0.5rem 1.1rem; background:rgba(57,255,20,0.12); border:1px solid rgba(57,255,20,0.3); border-radius:8px; color:#39ff14; font-family:var(--font-display); font-size:0.75rem; cursor:pointer; letter-spacing:0.05em;">
+                ⚙️ GENERATE
+              </button>
+              <button onclick="copySectionsJson()"
+                style="padding:0.5rem 1.1rem; background:rgba(0,245,255,0.12); border:1px solid rgba(0,245,255,0.3); border-radius:8px; color:var(--neon-cyan); font-family:var(--font-display); font-size:0.75rem; cursor:pointer; letter-spacing:0.05em;">
+                📋 COPY
+              </button>
+            </div>
+          </div>
+          <textarea id="sectionsJsonOutput" readonly rows="20"
+            style="width:100%; background:rgba(0,0,0,0.3); border:1px solid rgba(0,245,255,0.15); border-radius:8px; color:#a0cfff; font-family:monospace; font-size:0.82rem; padding:1rem; resize:vertical; outline:none; box-sizing:border-box;"
+            placeholder='Click "Generate" to preview the sections visibility block…'></textarea>
+          <p id="sectionsCopyMsg" style="display:none; color:#39ff14; font-size:0.82rem; margin-top:0.5rem; font-family:var(--font-display);">✅ Copied to clipboard!</p>
+        </div>
+
+        <script>
+        (function() {
+          // Section definitions — matches content.json sections.home keys
+          var SECTIONS = [
+            { key: 'services',       label: 'Repair Services',          icon: '🔧' },
+            { key: 'workshop',       label: 'Workshop Snapshots',        icon: '📸' },
+            { key: 'about_teaser',   label: 'Why Choose Us',            icon: 'ℹ️' },
+            { key: 'psplus',         label: 'PS+ Monthly Free Games',   icon: '🎮' },
+            { key: 'psplus_live',    label: 'PS+ Game Library (Live)',  icon: '📡' },
+            { key: 'psplus_auto',    label: 'PS+ Live from PlayStation',icon: '🤖' },
+            { key: 'psplus_browse',  label: 'PS+ Game Library Browse',  icon: '🗂️' },
+            { key: 'latest_games',   label: 'Latest Released Games',    icon: '🕹️' },
+            { key: 'pc_games',       label: 'Top PC Games',             icon: '💻' },
+            { key: 'new_games',      label: 'Top 5 New Games',          icon: '🆕' },
+            { key: 'top_games',      label: 'Top 5 Best Games',         icon: '🏆' },
+            { key: 'retro_games',    label: 'Top 10 Retro Games',       icon: '👾' },
+            { key: 'yt_highlights',  label: 'Game Highlights (YouTube)',icon: '▶️' },
+            { key: 'consoles_gallery', label: 'Consoles Gallery',       icon: '🎯' },
+            { key: 'creative_apps',  label: 'Creative Apps Gallery',    icon: '🎨' },
+            { key: 'brands_logos',   label: 'Partners & Brands',        icon: '🤝' },
+            { key: 'home_reviews',   label: 'What Gamers Say',          icon: '⭐' }
+          ];
+
+          var _visible = {};
+
+          function loadFromContent() {
+            if (window.cgzContent && window.cgzContent.sections && window.cgzContent.sections.home) {
+              var home = window.cgzContent.sections.home;
+              SECTIONS.forEach(function(s) {
+                _visible[s.key] = (home[s.key] && home[s.key].visible !== false) ? true : (home[s.key] ? home[s.key].visible : true);
+              });
+            } else {
+              // Defaults
+              SECTIONS.forEach(function(s) { _visible[s.key] = true; });
+              // Known hidden defaults
+              ['consoles_gallery','creative_apps','brands_logos','home_reviews'].forEach(function(k) { _visible[k] = false; });
+            }
+            renderSectionsGrid();
+          }
+
+          function renderSectionsGrid() {
+            var grid = document.getElementById('sectionsGrid');
+            if (!grid) return;
+            var html = '';
+            SECTIONS.forEach(function(s) {
+              var on = _visible[s.key];
+              html += '<div style="display:flex; align-items:center; justify-content:space-between; padding:0.75rem 1rem; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:10px;">';
+              html += '<div style="display:flex; align-items:center; gap:0.75rem;">';
+              html += '<span style="font-size:1.1rem;">' + s.icon + '</span>';
+              html += '<span style="font-size:0.9rem; color:var(--text-primary);">' + s.label + '</span>';
+              html += '<code style="font-size:0.72rem; color:var(--text-secondary); background:rgba(0,0,0,0.3); padding:0.1rem 0.4rem; border-radius:4px;">home.' + s.key + '</code>';
+              html += '</div>';
+              html += '<label style="position:relative; display:inline-flex; align-items:center; cursor:pointer;">';
+              html += '<input type="checkbox" ' + (on ? 'checked' : '') + ' onchange="toggleSection(\'' + s.key + '\',this.checked)" style="opacity:0; width:0; height:0; position:absolute;">';
+              html += '<span style="display:inline-block; width:42px; height:24px; background:' + (on ? 'rgba(57,255,20,0.3)' : 'rgba(255,255,255,0.08)') + '; border:1px solid ' + (on ? '#39ff14' : 'rgba(255,255,255,0.15)') + '; border-radius:100px; position:relative; transition:all 0.2s;" id="toggle-track-' + s.key + '">';
+              html += '<span style="position:absolute; top:3px; left:' + (on ? '20px' : '3px') + '; width:16px; height:16px; background:' + (on ? '#39ff14' : 'rgba(255,255,255,0.4)') + '; border-radius:50%; transition:all 0.2s;" id="toggle-thumb-' + s.key + '"></span>';
+              html += '</span>';
+              html += '</label>';
+              html += '</div>';
+            });
+            grid.innerHTML = html;
+          }
+
+          window.toggleSection = function(key, val) {
+            _visible[key] = val;
+            // Update toggle visuals
+            var track = document.getElementById('toggle-track-' + key);
+            var thumb = document.getElementById('toggle-thumb-' + key);
+            if (track) {
+              track.style.background = val ? 'rgba(57,255,20,0.3)' : 'rgba(255,255,255,0.08)';
+              track.style.borderColor = val ? '#39ff14' : 'rgba(255,255,255,0.15)';
+            }
+            if (thumb) {
+              thumb.style.left = val ? '20px' : '3px';
+              thumb.style.background = val ? '#39ff14' : 'rgba(255,255,255,0.4)';
+            }
+          };
+
+          window.generateSectionsJson = function() {
+            var out = document.getElementById('sectionsJsonOutput');
+            if (!out) return;
+            var home = {};
+            // Preserve full section data from content
+            var src = (window.cgzContent && window.cgzContent.sections && window.cgzContent.sections.home) || {};
+            SECTIONS.forEach(function(s) {
+              home[s.key] = Object.assign({}, src[s.key] || {}, { visible: !!_visible[s.key] });
+            });
+            out.value = JSON.stringify({ sections: { home: home } }, null, 2);
+          };
+
+          window.copySectionsJson = function() {
+            var out = document.getElementById('sectionsJsonOutput');
+            if (!out || !out.value) { generateSectionsJson(); }
+            var out2 = document.getElementById('sectionsJsonOutput');
+            if (out2 && out2.value) {
+              navigator.clipboard.writeText(out2.value).then(function() {
+                var msg = document.getElementById('sectionsCopyMsg');
+                if (msg) { msg.style.display = 'block'; setTimeout(function(){ msg.style.display='none'; }, 2500); }
+              });
+            }
+          };
+
+          // Hook into showSection to init when Sections tab is opened
+          var _origShowSec = window.showSection;
+          window.showSection = function(name) {
+            if (_origShowSec) _origShowSec(name);
+            if (name === 'sections') {
+              loadFromContent();
+            }
+          };
+
+          // Also init if cgzContent is already loaded
+          if (window.cgzContent) loadFromContent();
+          document.addEventListener('cgzContentReady', loadFromContent);
+        })();
+        </script>
       </div>
 
       <!-- ══ PS+ LIBRARY ══ -->

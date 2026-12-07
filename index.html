@@ -588,7 +588,7 @@
       <div class="fade-in" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-top:0.5rem;padding-bottom:2rem;">
 
         <!-- All Games A-Z -->
-        <a href="https://www.playstation.com/en-my/ps-plus/games/?category=MONTHLY_GAMES#plus-container"
+        <a href="https://www.playstation.com/en-my/ps-plus/games/#plus-container"
            target="_blank" rel="noopener" class="ps-browse-card" style="text-decoration:none;">
           <div class="ps-browse-icon" style="background:linear-gradient(135deg,#003791 0%,#1a6cff 100%);">
             <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="38" height="38">
@@ -649,60 +649,59 @@
 
       </div>
     </div>
+    <style>
+    .ps-browse-card {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:16px;
+      padding:1.75rem 1.25rem 1.5rem;
+      position:relative;
+      transition:transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      cursor:pointer;
+    }
+    .ps-browse-card:hover {
+      transform:translateY(-4px);
+      border-color:rgba(111,163,239,0.45);
+      background:rgba(0,55,145,0.12);
+    }
+    .ps-browse-icon {
+      width:72px;
+      height:72px;
+      border-radius:16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:1rem;
+      box-shadow:0 4px 20px rgba(0,0,0,0.35);
+    }
+    .ps-browse-label {
+      font-family:var(--font-display);
+      font-size:0.9rem;
+      font-weight:700;
+      color:#fff;
+      letter-spacing:0.04em;
+      margin-bottom:0.35rem;
+    }
+    .ps-browse-sub {
+      font-size:0.75rem;
+      color:var(--text-secondary);
+      line-height:1.4;
+    }
+    .ps-browse-arrow {
+      position:absolute;
+      top:1rem;
+      right:1rem;
+      font-size:0.85rem;
+      color:rgba(111,163,239,0.5);
+      transition:color 0.2s;
+    }
+    .ps-browse-card:hover .ps-browse-arrow { color:#6fa3ef; }
+    </style>
   </section>
-
-  <style>
-  .ps-browse-card {
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-    background:rgba(255,255,255,0.03);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:16px;
-    padding:1.75rem 1.25rem 1.5rem;
-    position:relative;
-    transition:transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    cursor:pointer;
-  }
-  .ps-browse-card:hover {
-    transform:translateY(-4px);
-    border-color:rgba(111,163,239,0.45);
-    background:rgba(0,55,145,0.12);
-  }
-  .ps-browse-icon {
-    width:72px;
-    height:72px;
-    border-radius:16px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin-bottom:1rem;
-    box-shadow:0 4px 20px rgba(0,0,0,0.35);
-  }
-  .ps-browse-label {
-    font-family:var(--font-display);
-    font-size:0.9rem;
-    font-weight:700;
-    color:#fff;
-    letter-spacing:0.04em;
-    margin-bottom:0.35rem;
-  }
-  .ps-browse-sub {
-    font-size:0.75rem;
-    color:var(--text-secondary);
-    line-height:1.4;
-  }
-  .ps-browse-arrow {
-    position:absolute;
-    top:1rem;
-    right:1rem;
-    font-size:0.85rem;
-    color:rgba(111,163,239,0.5);
-    transition:color 0.2s;
-  }
-  .ps-browse-card:hover .ps-browse-arrow { color:#6fa3ef; }
-  </style>
 
   <script>
   (function() {

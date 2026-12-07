@@ -174,7 +174,7 @@ function doGet(e) {
     }
     if (action === 'getPsPlus') {
       var psCache = CacheService.getScriptCache();
-      var psCached = psCache.get('psplus_v8');
+      var psCached = psCache.get('psplus_v10');
       if (psCached) return corsOutput(JSON.parse(psCached));
 
       var fetchOpts = {
@@ -189,6 +189,7 @@ function doGet(e) {
       var monthly = [];
       var catalog = [];
       var postTitle = '';
+      var catalogTitle = '';
 
       // ── Approach 1: PlayStation Blog PS+ category RSS feed ──
       // This feed only contains PS+ posts and goes back further than the main feed
@@ -204,6 +205,7 @@ function doGet(e) {
           // Split on <item> boundaries for reliable per-post parsing
           var rssItems = rssText.split('<item>');
           var targetContent = '';
+          var catalogContent = '';
 
           for (var ri = 1; ri < rssItems.length; ri++) {
             var rssItem = rssItems[ri];
@@ -215,20 +217,30 @@ function doGet(e) {
             var titleM = titleRaw || titleCdata;
             if (titleM) {
               var tl = titleM[1].toLowerCase();
-              // Broad match: since we're on the PS+ CATEGORY feed, every post is PS+.
-              // Look for any "monthly games" / "free games" / "monthly free" post.
+              // Look for monthly games post
               var isMonthlyPost =
                 (tl.indexOf('monthly') > -1) ||
                 (tl.indexOf('free game') > -1) ||
                 (tl.indexOf('free ps') > -1) ||
-                // Also match titles like "PS Plus Games for December 2026"
                 (tl.indexOf('games for') > -1 && (tl.indexOf('ps') > -1 || tl.indexOf('plus') > -1));
-              if (isMonthlyPost) {
+              // Look for game catalog post
+              var isCatalogPost =
+                (tl.indexOf('game catalog') > -1) ||
+                (tl.indexOf('game catalogue') > -1) ||
+                (tl.indexOf('catalog for') > -1) ||
+                (tl.indexOf('catalogue for') > -1);
+              if (isMonthlyPost && !postTitle) {
                 postTitle = titleM[1];
                 var contentM = rssItem.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/);
                 if (contentM) targetContent = contentM[1];
-                break;
               }
+              if (isCatalogPost && !catalogTitle) {
+                catalogTitle = titleM[1];
+                var contentC = rssItem.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/);
+                if (contentC) catalogContent = contentC[1];
+              }
+              // Stop once we have both
+              if (postTitle && catalogTitle) break;
             }
           }
           // Last-resort fallback: use the FIRST post in the PS+ category feed
@@ -239,6 +251,34 @@ function doGet(e) {
             if (ftRaw || ftCdata) postTitle = (ftRaw || ftCdata)[1];
             var fcM = fi.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/);
             if (fcM) targetContent = fcM[1];
+          }
+
+          // Extract cover image URLs from post HTML (positional — skips GIFs and tracking pixels)
+          var monthlyImgs = [];
+          if (targetContent) {
+            var miRe = /<img[^>]+>/gi, miM;
+            while ((miM = miRe.exec(targetContent)) !== null) {
+              var miTag = miM[0];
+              var miSrc = (miTag.match(/src="(https?:\/\/[^"]+)"/) || [])[1];
+              if (!miSrc || miSrc.indexOf('.gif') > -1 || miSrc.indexOf('pixel') > -1) continue;
+              var miW = (miTag.match(/\bwidth=["\']?(\d+)/i)||[])[1];
+              var miH = (miTag.match(/\bheight=["\']?(\d+)/i)||[])[1];
+              if ((miW && parseInt(miW) < 150) || (miH && parseInt(miH) < 150)) continue;
+              monthlyImgs.push(miSrc);
+            }
+          }
+          var catalogImgs = [];
+          if (catalogContent) {
+            var ciRe = /<img[^>]+>/gi, ciM;
+            while ((ciM = ciRe.exec(catalogContent)) !== null) {
+              var ciTag = ciM[0];
+              var ciSrc = (ciTag.match(/src="(https?:\/\/[^"]+)"/) || [])[1];
+              if (!ciSrc || ciSrc.indexOf('.gif') > -1 || ciSrc.indexOf('pixel') > -1) continue;
+              var ciW = (ciTag.match(/\bwidth=["\']?(\d+)/i)||[])[1];
+              var ciH = (ciTag.match(/\bheight=["\']?(\d+)/i)||[])[1];
+              if ((ciW && parseInt(ciW) < 150) || (ciH && parseInt(ciH) < 150)) continue;
+              catalogImgs.push(ciSrc);
+            }
           }
 
           if (targetContent) {
@@ -285,7 +325,7 @@ function doGet(e) {
             }
           }
         }
-          // ── Last resort: extract game names from the post title itself ──
+          // ── Last resort: extract monthly game names from the post title ──
           // PS Blog title format: "PS Plus Monthly Games for December: Game A, Game B, Game C"
           if (monthly.length === 0 && postTitle) {
             var colonIdx = postTitle.indexOf(':');
@@ -299,6 +339,44 @@ function doGet(e) {
               });
             }
           }
+
+          // Assign cover images to monthly games positionally
+          monthly.forEach(function(g, i) { if (monthlyImgs[i]) g.img = monthlyImgs[i]; });
+
+          // ── Extract catalog games from catalog post (HTML links then title fallback) ──
+          if (catalogContent) {
+            var seenCat = {};
+            var catStoreRe = /<a[^>]+href="(https:\/\/store\.playstation\.com\/[^"]+)"[^>]*>([^<]{2,100})<\/a>/gi;
+            var csm;
+            while ((csm = catStoreRe.exec(catalogContent)) !== null) {
+              var ct = csm[2].replace(/&amp;/g,'&').replace(/&#\d+;/g,'').replace(/&#8217;/g,"'").trim();
+              if (ct && !seenCat[ct] && ct.length > 2 && ct.length < 100) { seenCat[ct]=true; catalog.push({title:ct,desc:'',url:csm[1],img:''}); }
+            }
+            var catGameRe = /<a[^>]+href="(https:\/\/www\.playstation\.com\/[^"]*\/games\/[^"]+)"[^>]*>([^<]{2,100})<\/a>/gi;
+            var cgm;
+            while ((cgm = catGameRe.exec(catalogContent)) !== null) {
+              var ct2 = cgm[2].replace(/&amp;/g,'&').replace(/&#\d+;/g,'').trim();
+              if (ct2 && !seenCat[ct2] && ct2.length > 2 && ct2.length < 100) { seenCat[ct2]=true; catalog.push({title:ct2,desc:'',url:cgm[1],img:''}); }
+            }
+          }
+          // Title-based catalog fallback
+          // Format: "PS Plus Game Catalog for November: Game A, Game B, Game C and more"
+          if (catalog.length === 0 && catalogTitle) {
+            var catColonIdx = catalogTitle.indexOf(':');
+            if (catColonIdx > -1) {
+              var catPart = catalogTitle.substring(catColonIdx + 1).trim()
+                .replace(/\s*(and|&)\s*more\s*$/i, '').trim();
+              var catNames = catPart.split(/,\s*/);
+              catNames.forEach(function(gn) {
+                var cleanName = gn.trim()
+                  .replace(/&amp;/g,'&').replace(/&#\d+;/g,'').replace(/&#8217;/g,"'").replace(/&#8211;/g,'–');
+                if (cleanName.length > 1) catalog.push({ title: cleanName, desc: '', url: '', img: '' });
+              });
+            }
+          }
+          // Assign cover images to catalog games positionally
+          catalog.forEach(function(g, i) { if (catalogImgs[i]) g.img = catalogImgs[i]; });
+
       } catch(rssErr) {
         // fall through to Approach 2
       }
@@ -326,7 +404,7 @@ function doGet(e) {
       }
 
       var psResult = { ok: true, monthly: monthly, catalog: catalog, updated: new Date().toISOString(), source: postTitle };
-      psCache.put('psplus_v8', JSON.stringify(psResult), 7200);
+      psCache.put('psplus_v10', JSON.stringify(psResult), 7200);
       return corsOutput(psResult);
     }
     return corsOutput({ ok: false, error: 'Unknown action: ' + action });

@@ -3,7 +3,7 @@
  * Falls back to curated static list when no API key is configured.
  */
 (function () {
-  var CACHE_KEY = 'cgz_new_games_v2'; // bumped — updated 2025 static fallback
+  var CACHE_KEY = 'cgz_new_games_v3'; // bumped — 2025/2026 static fallback + 365-day window
   var CACHE_TTL = 60 * 60 * 1000; // 1 hour
   var SECTION   = document.getElementById('new-games-section');
   var GRID      = document.getElementById('new-games-grid');
@@ -19,20 +19,22 @@
 
   /* ── Curated newest games fallback (Steam CDN images) ── */
   var STEAM = 'https://cdn.akamai.steamstatic.com/steam/apps/';
+  // Static fallback — shown when no RAWG API key is set.
+  // Add your RAWG key to content.json → home.rawg_api_key to get live 2025/2026 data.
   var STATIC = {
     pc: [
-      { name: 'Monster Hunter Wilds',            score: 90, genre: 'Action RPG', year: 2025, img: STEAM + '2246340/header.jpg' },
-      { name: 'Avowed',                          score: 78, genre: 'RPG',        year: 2025, img: STEAM + '1762550/header.jpg' },
-      { name: 'Black Myth: Wukong',              score: 82, genre: 'Action RPG', year: 2024, img: STEAM + '2358720/header.jpg' },
-      { name: 'Indiana Jones: The Great Circle', score: 85, genre: 'Adventure',  year: 2024, img: STEAM + '2677660/header.jpg' },
-      { name: 'Helldivers 2',                    score: 82, genre: 'Shooter',    year: 2024, img: STEAM + '553850/header.jpg'  }
+      { name: 'Monster Hunter Wilds',   score: 90, genre: 'Action RPG', year: 2025, img: STEAM + '2246340/header.jpg' },
+      { name: 'Split Fiction',          score: 93, genre: 'Co-op',      year: 2025, img: STEAM + '2001120/header.jpg' },
+      { name: 'Doom: The Dark Ages',    score: 88, genre: 'FPS',        year: 2025, img: STEAM + '2922130/header.jpg' },
+      { name: 'Avowed',                 score: 78, genre: 'RPG',        year: 2025, img: STEAM + '1762550/header.jpg' },
+      { name: 'Elden Ring Nightreign',  score: 82, genre: 'Action RPG', year: 2025, img: STEAM + '2622380/header.jpg' }
     ],
     console: [
-      { name: 'Ghost of Yōtei',         score: 88, genre: 'Action',    year: 2025, img: STEAM + '3475860/header.jpg' },
-      { name: 'Death Stranding 2',      score: 87, genre: 'Action',    year: 2025, img: STEAM + '2369850/header.jpg' },
+      { name: 'Death Stranding 2',      score: 87, genre: 'Action',     year: 2025, img: STEAM + '2369850/header.jpg' },
+      { name: 'Ghost of Yōtei',         score: 88, genre: 'Action',     year: 2025, img: STEAM + '3475860/header.jpg' },
       { name: 'Astro Bot',              score: 94, genre: 'Platformer', year: 2024, img: STEAM + '2906270/header.jpg' },
-      { name: 'Silent Hill 2 Remake',   score: 87, genre: 'Survival',  year: 2024, img: STEAM + '2124490/header.jpg' },
-      { name: 'Metaphor: ReFantazio',   score: 94, genre: 'RPG',       year: 2024, img: STEAM + '2683460/header.jpg' }
+      { name: 'Metaphor: ReFantazio',   score: 94, genre: 'RPG',        year: 2024, img: STEAM + '2683460/header.jpg' },
+      { name: 'Silent Hill 2 Remake',   score: 87, genre: 'Survival',   year: 2024, img: STEAM + '2124490/header.jpg' }
     ]
   };
 
@@ -43,9 +45,10 @@
   /* ── Release year badge colour ── */
   function yearColor(y) {
     var n = parseInt(y, 10);
-    if (n >= 2025) return '#ff0080';
-    if (n >= 2024) return '#00f5ff';
-    return '#a8ff78';
+    if (n >= 2026) return '#ffcc00'; // gold  — 2026
+    if (n >= 2025) return '#ff0080'; // pink  — 2025
+    if (n >= 2024) return '#00f5ff'; // cyan  — 2024
+    return '#a8ff78';                // green — older
   }
 
   /* ── One card ── */
@@ -167,9 +170,9 @@
       }
     } catch (e) {}
 
-    // today and 180 days ago
+    // today and 365 days ago — covers full year of 2025+2026 releases
     var now   = new Date();
-    var past  = new Date(now - 180 * 24 * 60 * 60 * 1000);
+    var past  = new Date(now - 365 * 24 * 60 * 60 * 1000);
     function fmt(d) { return d.toISOString().slice(0, 10); }
     var dates = fmt(past) + ',' + fmt(now);
 

@@ -4,7 +4,7 @@
  * Falls back to curated static list when no API key is configured.
  */
 (function () {
-  var CACHE_KEY  = 'cgz_top_games_v4'; // bumped — now filters 2023+
+  var CACHE_KEY  = 'cgz_top_games_v5'; // bumped — updated 2025 static fallback
   var CACHE_TTL  = 60 * 60 * 1000; // 1 hour
   var SECTION    = document.getElementById('top-games-section');
   var GRID       = document.getElementById('top-games-grid');
@@ -20,20 +20,22 @@
 
   /* ── Curated fallback data (shown when no API key is set) ── */
   var STEAM = 'https://cdn.akamai.steamstatic.com/steam/apps/';
+  // Static fallback — shown when no RAWG API key is set.
+  // Add your RAWG key to content.json → home.rawg_api_key to get live 2025/2026 data.
   var STATIC = {
     pc: [
-      { name: 'Metaphor: ReFantazio',            score: 94, genre: 'RPG',        year: 2024, img: STEAM + '2683460/header.jpg' },
-      { name: 'Black Myth: Wukong',              score: 82, genre: 'Action RPG', year: 2024, img: STEAM + '2358720/header.jpg' },
-      { name: 'Baldur\'s Gate 3',                score: 96, genre: 'RPG',        year: 2023, img: STEAM + '1086940/header.jpg' },
-      { name: 'Indiana Jones: The Great Circle', score: 85, genre: 'Adventure',  year: 2024, img: STEAM + '2677660/header.jpg' },
-      { name: 'Space Marine 2',                  score: 80, genre: 'Action',     year: 2024, img: STEAM + '2183900/header.jpg' }
+      { name: 'Split Fiction',          score: 93, genre: 'Co-op',      year: 2025, img: STEAM + '2001120/header.jpg' },
+      { name: 'Monster Hunter Wilds',   score: 90, genre: 'Action RPG', year: 2025, img: STEAM + '2246340/header.jpg' },
+      { name: 'Metaphor: ReFantazio',   score: 94, genre: 'RPG',        year: 2024, img: STEAM + '2683460/header.jpg' },
+      { name: 'Baldur\'s Gate 3',       score: 96, genre: 'RPG',        year: 2023, img: STEAM + '1086940/header.jpg' },
+      { name: 'Black Myth: Wukong',     score: 82, genre: 'Action RPG', year: 2024, img: STEAM + '2358720/header.jpg' }
     ],
     console: [
+      { name: 'Death Stranding 2',      score: 87, genre: 'Action',     year: 2025, img: STEAM + '2369850/header.jpg' },
       { name: 'Astro Bot',              score: 94, genre: 'Platformer', year: 2024, img: STEAM + '2906270/header.jpg' },
-      { name: 'Ghost of Tsushima',      score: 91, genre: 'Action',    year: 2024, img: STEAM + '2215430/header.jpg' },
-      { name: 'God of War Ragnarök',    score: 94, genre: 'Action',    year: 2022, img: STEAM + '2322010/header.jpg' },
-      { name: 'Dragon\'s Dogma 2',      score: 80, genre: 'Action RPG',year: 2024, img: STEAM + '2054970/header.jpg' },
-      { name: 'Tekken 8',               score: 90, genre: 'Fighting',  year: 2024, img: STEAM + '1778820/header.jpg' }
+      { name: 'Metaphor: ReFantazio',   score: 94, genre: 'RPG',        year: 2024, img: STEAM + '2683460/header.jpg' },
+      { name: 'God of War Ragnarök',    score: 94, genre: 'Action',     year: 2022, img: STEAM + '2322010/header.jpg' },
+      { name: 'Ghost of Tsushima',      score: 91, genre: 'Action',     year: 2024, img: STEAM + '2215430/header.jpg' }
     ]
   };
 

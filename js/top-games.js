@@ -4,7 +4,7 @@
  * Falls back to curated static list when no API key is configured.
  */
 (function () {
-  var CACHE_KEY  = 'cgz_top_games_v5'; // bumped — updated 2025 static fallback
+  var CACHE_KEY  = 'cgz_top_games_v6'; // bumped — added year badge with colour coding
   var CACHE_TTL  = 60 * 60 * 1000; // 1 hour
   var SECTION    = document.getElementById('top-games-section');
   var GRID       = document.getElementById('top-games-grid');
@@ -48,6 +48,15 @@
     if (s >= 90) return '#00f5ff';
     if (s >= 75) return '#a8ff78';
     return '#ffb347';
+  }
+
+  /* ── Year badge colour (matches new-games.js) ── */
+  function yearColor(y) {
+    var n = parseInt(y, 10);
+    if (n >= 2026) return '#ffcc00'; // gold  — 2026
+    if (n >= 2025) return '#ff0080'; // pink  — 2025
+    if (n >= 2024) return '#00f5ff'; // cyan  — 2024
+    return '#a8ff78';                // green — older
   }
 
   /* ── Shared lightbox (works on all devices incl. touch) ── */
@@ -122,6 +131,7 @@
     var name  = game.name || '';
     var genre = game.genre || (game.genres && game.genres[0] && game.genres[0].name) || '';
     var year  = game.released ? game.released.slice(0, 4) : (game.year || '');
+    var ycol  = yearColor(year);
     var safeImg  = img.replace(/'/g, "\\'");
     var safeName = name.replace(/'/g, "\\'");
 
@@ -148,12 +158,21 @@
                '<div style="font-weight:700;font-size:0.88rem;white-space:nowrap;overflow:hidden;' +
                'text-overflow:ellipsis;color:var(--text-primary);">' + name + '</div>' +
                '<div style="font-size:0.72rem;color:var(--text-secondary);">' +
-               (genre ? genre : '') + (genre && year ? ' · ' : '') + (year || '') + '</div>' +
+               (genre || '') + '</div>' +
              '</div>' +
-             '<div style="font-family:var(--font-display);font-size:1rem;font-weight:900;' +
-             'color:' + color + ';flex-shrink:0;text-align:center;">' +
-               score + '<div style="font-size:0.55rem;font-weight:400;color:var(--text-secondary);' +
-               'letter-spacing:0.05em;">SCORE</div>' +
+             '<div style="display:flex;flex-direction:column;align-items:center;gap:0.3rem;flex-shrink:0;">' +
+               '<div style="font-family:var(--font-display);font-size:1rem;font-weight:900;' +
+               'color:' + color + ';text-align:center;">' +
+                 score + '<div style="font-size:0.55rem;font-weight:400;color:var(--text-secondary);' +
+                 'letter-spacing:0.05em;">SCORE</div>' +
+               '</div>' +
+               (year
+                 ? '<div style="font-family:var(--font-display);font-size:0.78rem;font-weight:700;' +
+                   'color:' + ycol + ';text-align:center;">' +
+                     year + '<div style="font-size:0.5rem;font-weight:400;color:var(--text-secondary);' +
+                     'letter-spacing:0.05em;">YEAR</div>' +
+                   '</div>'
+                 : '') +
              '</div>' +
            '</div>';
   }

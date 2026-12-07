@@ -1881,9 +1881,11 @@ footer {
 
 .console-gallery-card img {
   width: 100%;
-  aspect-ratio: 4/3;
+  height: 200px;
   object-fit: cover;
+  object-position: center;
   display: block;
+  border-radius: 14px 14px 0 0;
 }
 
 .console-gallery-label {
@@ -2333,6 +2335,7 @@ footer {
 
   /* --- Gallery grids: 2 columns (comfortable on most phones) --- */
   .console-gallery-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .console-gallery-card img { height: 160px; }
 
   /* --- Container: ensure no content bleeds to edge --- */
   .container { width: 100%; }
@@ -2370,6 +2373,7 @@ footer {
   /* Repair gallery — already 1 col at 600px; keep */
   /* Console gallery — 1 column on tiny phones */
   .console-gallery-grid { grid-template-columns: 1fr; }
+  .console-gallery-card img { height: 200px; }
 
   /* Tracking box */
   .tracking-box { padding: 1.5rem 1rem; }

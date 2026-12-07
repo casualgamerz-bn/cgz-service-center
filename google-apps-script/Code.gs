@@ -113,9 +113,30 @@ function doGet(e) {
       };
       return corsOutput({ ok: true, stats });
     }
+    if (action === 'getPsPlusDebug') {
+      // ── Debug endpoint: returns raw diagnostic info, no cache ──
+      var dbg = { steps: [] };
+      var fetchOpts0 = { muteHttpExceptions: true, followRedirects: true,
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1)', 'Accept': '*/*' } };
+      try {
+        var r1 = UrlFetchApp.fetch('https://blog.playstation.com/category/ps-plus/feed/', fetchOpts0);
+        dbg.rssCode = r1.getResponseCode();
+        var rssT = r1.getContentText();
+        dbg.rssLength = rssT.length;
+        var titles = [];
+        var parts = rssT.split('<item>');
+        dbg.itemCount = parts.length - 1;
+        for (var d = 1; d < parts.length && d < 10; d++) {
+          var tm = parts[d].match(/<title>([^<]+)<\/title>/);
+          if (tm) titles.push(tm[1]);
+        }
+        dbg.titles = titles;
+      } catch(e) { dbg.rssError = e.message; }
+      return corsOutput({ ok: true, debug: dbg });
+    }
     if (action === 'getPsPlus') {
       var psCache = CacheService.getScriptCache();
-      var psCached = psCache.get('psplus_v6');
+      var psCached = psCache.get('psplus_v7');
       if (psCached) return corsOutput(JSON.parse(psCached));
 
       var fetchOpts = {
@@ -150,16 +171,36 @@ function doGet(e) {
             var rssItem = rssItems[ri];
 
             // PS Blog uses plain-text <title>, not CDATA
-            var titleM = rssItem.match(/<title>([^<]+)<\/title>/);
+            // Try two title formats: plain text and CDATA-wrapped
+            var titleRaw = rssItem.match(/<title>([^<]+)<\/title>/);
+            var titleCdata = rssItem.match(/<title><!\[CDATA\[([^\]]+)\]\]><\/title>/);
+            var titleM = titleRaw || titleCdata;
             if (titleM) {
               var tl = titleM[1].toLowerCase();
-              if (tl.indexOf('monthly') > -1 && (tl.indexOf('ps plus') > -1 || tl.indexOf('playstation plus') > -1 || tl.indexOf('ps+') > -1)) {
+              // Broad match: since we're on the PS+ CATEGORY feed, every post is PS+.
+              // Look for any "monthly games" / "free games" / "monthly free" post.
+              var isMonthlyPost =
+                (tl.indexOf('monthly') > -1) ||
+                (tl.indexOf('free game') > -1) ||
+                (tl.indexOf('free ps') > -1) ||
+                // Also match titles like "PS Plus Games for December 2026"
+                (tl.indexOf('games for') > -1 && (tl.indexOf('ps') > -1 || tl.indexOf('plus') > -1));
+              if (isMonthlyPost) {
                 postTitle = titleM[1];
                 var contentM = rssItem.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/);
                 if (contentM) targetContent = contentM[1];
                 break;
               }
             }
+          }
+          // Last-resort fallback: use the FIRST post in the PS+ category feed
+          if (!targetContent && rssItems.length > 1) {
+            var fi = rssItems[1];
+            var ftRaw = fi.match(/<title>([^<]+)<\/title>/);
+            var ftCdata = fi.match(/<title><!\[CDATA\[([^\]]+)\]\]><\/title>/);
+            if (ftRaw || ftCdata) postTitle = (ftRaw || ftCdata)[1];
+            var fcM = fi.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/);
+            if (fcM) targetContent = fcM[1];
           }
 
           if (targetContent) {
@@ -233,7 +274,7 @@ function doGet(e) {
       }
 
       var psResult = { ok: true, monthly: monthly, catalog: catalog, updated: new Date().toISOString(), source: postTitle };
-      psCache.put('psplus_v6', JSON.stringify(psResult), 7200);
+      psCache.put('psplus_v7', JSON.stringify(psResult), 7200);
       return corsOutput(psResult);
     }
     return corsOutput({ ok: false, error: 'Unknown action: ' + action });

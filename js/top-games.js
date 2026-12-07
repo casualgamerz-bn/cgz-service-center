@@ -4,7 +4,7 @@
  * Falls back to curated static list when no API key is configured.
  */
 (function () {
-  var CACHE_KEY  = 'cgz_top_games_v3';
+  var CACHE_KEY  = 'cgz_top_games_v4'; // bumped — now filters 2023+
   var CACHE_TTL  = 60 * 60 * 1000; // 1 hour
   var SECTION    = document.getElementById('top-games-section');
   var GRID       = document.getElementById('top-games-grid');
@@ -22,18 +22,18 @@
   var STEAM = 'https://cdn.akamai.steamstatic.com/steam/apps/';
   var STATIC = {
     pc: [
-      { name: 'Baldur\'s Gate 3',     score: 96, genre: 'RPG',        year: 2023, img: STEAM + '1086940/header.jpg' },
-      { name: 'Elden Ring',            score: 95, genre: 'Action RPG', year: 2022, img: STEAM + '1245620/header.jpg' },
-      { name: 'Red Dead Redemption 2', score: 97, genre: 'Open World', year: 2019, img: STEAM + '1174180/header.jpg' },
-      { name: 'The Witcher 3',         score: 93, genre: 'RPG',        year: 2015, img: STEAM + '292030/header.jpg'  },
-      { name: 'Cyberpunk 2077',        score: 86, genre: 'Action RPG', year: 2020, img: STEAM + '1091500/header.jpg' }
+      { name: 'Metaphor: ReFantazio',            score: 94, genre: 'RPG',        year: 2024, img: STEAM + '2683460/header.jpg' },
+      { name: 'Black Myth: Wukong',              score: 82, genre: 'Action RPG', year: 2024, img: STEAM + '2358720/header.jpg' },
+      { name: 'Baldur\'s Gate 3',                score: 96, genre: 'RPG',        year: 2023, img: STEAM + '1086940/header.jpg' },
+      { name: 'Indiana Jones: The Great Circle', score: 85, genre: 'Adventure',  year: 2024, img: STEAM + '2677660/header.jpg' },
+      { name: 'Space Marine 2',                  score: 80, genre: 'Action',     year: 2024, img: STEAM + '2183900/header.jpg' }
     ],
     console: [
-      { name: 'God of War Ragnarök',          score: 94, genre: 'Action',    year: 2022, img: STEAM + '2322010/header.jpg' },
-      { name: 'Ghost of Tsushima',            score: 91, genre: 'Action',    year: 2024, img: STEAM + '2215430/header.jpg' },
-      { name: 'Spider-Man Remastered',        score: 90, genre: 'Action',    year: 2022, img: STEAM + '1817070/header.jpg' },
-      { name: 'Hades',                        score: 93, genre: 'Roguelite', year: 2020, img: STEAM + '1145360/header.jpg' },
-      { name: 'Horizon Forbidden West',       score: 88, genre: 'Action RPG',year: 2022, img: STEAM + '2420110/header.jpg' }
+      { name: 'Astro Bot',              score: 94, genre: 'Platformer', year: 2024, img: STEAM + '2906270/header.jpg' },
+      { name: 'Ghost of Tsushima',      score: 91, genre: 'Action',    year: 2024, img: STEAM + '2215430/header.jpg' },
+      { name: 'God of War Ragnarök',    score: 94, genre: 'Action',    year: 2022, img: STEAM + '2322010/header.jpg' },
+      { name: 'Dragon\'s Dogma 2',      score: 80, genre: 'Action RPG',year: 2024, img: STEAM + '2054970/header.jpg' },
+      { name: 'Tekken 8',               score: 90, genre: 'Fighting',  year: 2024, img: STEAM + '1778820/header.jpg' }
     ]
   };
 
@@ -242,8 +242,10 @@
       }
     } catch (e) {}
 
+    // Restrict to 2023-01-01 through today so we only show recent top games
+    var todayStr = new Date().toISOString().slice(0, 10);
     var base = 'https://api.rawg.io/api/games?key=' + apiKey +
-               '&ordering=-metacritic&page_size=5&metacritic=70,100';
+               '&ordering=-metacritic&page_size=5&metacritic=70,100&dates=2023-01-01,' + todayStr;
 
     Promise.all([
       fetch(base + '&platforms=' + PLATFORMS.pc).then(function(r) { return r.json(); }),

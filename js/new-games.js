@@ -3,7 +3,7 @@
  * Falls back to curated static list when no API key is configured.
  */
 (function () {
-  var CACHE_KEY = 'cgz_new_games_v1';
+  var CACHE_KEY = 'cgz_new_games_v2'; // bumped — updated 2025 static fallback
   var CACHE_TTL = 60 * 60 * 1000; // 1 hour
   var SECTION   = document.getElementById('new-games-section');
   var GRID      = document.getElementById('new-games-grid');
@@ -21,18 +21,18 @@
   var STEAM = 'https://cdn.akamai.steamstatic.com/steam/apps/';
   var STATIC = {
     pc: [
+      { name: 'Monster Hunter Wilds',            score: 90, genre: 'Action RPG', year: 2025, img: STEAM + '2246340/header.jpg' },
+      { name: 'Avowed',                          score: 78, genre: 'RPG',        year: 2025, img: STEAM + '1762550/header.jpg' },
       { name: 'Black Myth: Wukong',              score: 82, genre: 'Action RPG', year: 2024, img: STEAM + '2358720/header.jpg' },
-      { name: 'Helldivers 2',                    score: 82, genre: 'Shooter',    year: 2024, img: STEAM + '553850/header.jpg'  },
-      { name: 'Dragon\'s Dogma 2',               score: 80, genre: 'Action RPG', year: 2024, img: STEAM + '2054970/header.jpg' },
-      { name: 'Palworld',                        score: 80, genre: 'Survival',   year: 2024, img: STEAM + '1623730/header.jpg' },
-      { name: 'Indiana Jones: The Great Circle', score: 85, genre: 'Adventure',  year: 2024, img: STEAM + '2677660/header.jpg' }
+      { name: 'Indiana Jones: The Great Circle', score: 85, genre: 'Adventure',  year: 2024, img: STEAM + '2677660/header.jpg' },
+      { name: 'Helldivers 2',                    score: 82, genre: 'Shooter',    year: 2024, img: STEAM + '553850/header.jpg'  }
     ],
     console: [
-      { name: 'Metaphor: ReFantazio',    score: 94, genre: 'RPG',     year: 2024, img: STEAM + '2683460/header.jpg' },
-      { name: 'Silent Hill 2 Remake',    score: 87, genre: 'Survival',year: 2024, img: STEAM + '2124490/header.jpg' },
-      { name: 'Tekken 8',                score: 90, genre: 'Fighting', year: 2024, img: STEAM + '1778820/header.jpg' },
-      { name: 'Space Marine 2',          score: 80, genre: 'Action',   year: 2024, img: STEAM + '2183900/header.jpg' },
-      { name: 'Dragon Ball Sparking! Zero', score: 76, genre: 'Fighting',year: 2024, img: STEAM + '1790600/header.jpg' }
+      { name: 'Ghost of Yōtei',         score: 88, genre: 'Action',    year: 2025, img: STEAM + '3475860/header.jpg' },
+      { name: 'Death Stranding 2',      score: 87, genre: 'Action',    year: 2025, img: STEAM + '2369850/header.jpg' },
+      { name: 'Astro Bot',              score: 94, genre: 'Platformer', year: 2024, img: STEAM + '2906270/header.jpg' },
+      { name: 'Silent Hill 2 Remake',   score: 87, genre: 'Survival',  year: 2024, img: STEAM + '2124490/header.jpg' },
+      { name: 'Metaphor: ReFantazio',   score: 94, genre: 'RPG',       year: 2024, img: STEAM + '2683460/header.jpg' }
     ]
   };
 

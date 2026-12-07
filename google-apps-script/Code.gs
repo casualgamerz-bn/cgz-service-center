@@ -131,12 +131,50 @@ function doGet(e) {
           if (tm) titles.push(tm[1]);
         }
         dbg.titles = titles;
+        // Also extract links from first item's content for debugging
+        if (parts.length > 1) {
+          var firstItem = parts[1];
+          var ftRaw = firstItem.match(/<title>([^<]+)<\/title>/);
+          var ftCdata = firstItem.match(/<title><!\[CDATA\[([^\]]+)\]\]><\/title>/);
+          dbg.firstTitle = ftRaw ? ftRaw[1] : (ftCdata ? ftCdata[1] : 'none');
+          var contentM = firstItem.match(/<content:encoded><!\[CDATA\[([\s\S]*?)\]\]><\/content:encoded>/);
+          if (contentM) {
+            var cnt = contentM[1];
+            dbg.contentLength = cnt.length;
+            // Find store links
+            var storeLinks = [];
+            var sre = /<a[^>]+href="(https:\/\/store\.playstation\.com\/[^"]+)"[^>]*>([^<]{2,100})<\/a>/gi;
+            var sm2;
+            while ((sm2 = sre.exec(cnt)) !== null) storeLinks.push(sm2[2].trim());
+            dbg.storeLinks = storeLinks.slice(0,10);
+            // Find ps.com/games links
+            var gameLinks = [];
+            var gre2 = /<a[^>]+href="(https:\/\/www\.playstation\.com\/[^"]*\/games\/[^"]+)"[^>]*>([^<]{2,100})<\/a>/gi;
+            var gm2;
+            while ((gm2 = gre2.exec(cnt)) !== null) gameLinks.push(gm2[2].trim());
+            dbg.gameLinks = gameLinks.slice(0,10);
+            // Find <strong> in <li>
+            var strongs = [];
+            var liRe2 = /<li[^>]*>([\s\S]*?)<\/li>/gi;
+            var lim2;
+            while ((lim2 = liRe2.exec(cnt)) !== null) {
+              var sm3 = lim2[1].match(/<strong>([^<]{3,80})<\/strong>/);
+              if (sm3) strongs.push(sm3[1].trim());
+            }
+            dbg.strongsInLi = strongs.slice(0,10);
+            // Sample of raw content
+            dbg.contentSample = cnt.substring(0, 500);
+          } else {
+            dbg.contentLength = 0;
+            dbg.noContent = true;
+          }
+        }
       } catch(e) { dbg.rssError = e.message; }
       return corsOutput({ ok: true, debug: dbg });
     }
     if (action === 'getPsPlus') {
       var psCache = CacheService.getScriptCache();
-      var psCached = psCache.get('psplus_v7');
+      var psCached = psCache.get('psplus_v8');
       if (psCached) return corsOutput(JSON.parse(psCached));
 
       var fetchOpts = {
@@ -247,6 +285,20 @@ function doGet(e) {
             }
           }
         }
+          // ── Last resort: extract game names from the post title itself ──
+          // PS Blog title format: "PS Plus Monthly Games for December: Game A, Game B, Game C"
+          if (monthly.length === 0 && postTitle) {
+            var colonIdx = postTitle.indexOf(':');
+            if (colonIdx > -1) {
+              var gamesPart = postTitle.substring(colonIdx + 1).trim();
+              var gameNames = gamesPart.split(/,\s*/);
+              gameNames.forEach(function(gn) {
+                var cleanName = gn.trim()
+                  .replace(/&amp;/g,'&').replace(/&#\d+;/g,'').replace(/&#8217;/g,"'").replace(/&#8211;/g,'–');
+                if (cleanName.length > 1) monthly.push({ title: cleanName, desc: '', url: '', img: '' });
+              });
+            }
+          }
       } catch(rssErr) {
         // fall through to Approach 2
       }
@@ -274,7 +326,7 @@ function doGet(e) {
       }
 
       var psResult = { ok: true, monthly: monthly, catalog: catalog, updated: new Date().toISOString(), source: postTitle };
-      psCache.put('psplus_v7', JSON.stringify(psResult), 7200);
+      psCache.put('psplus_v8', JSON.stringify(psResult), 7200);
       return corsOutput(psResult);
     }
     return corsOutput({ ok: false, error: 'Unknown action: ' + action });

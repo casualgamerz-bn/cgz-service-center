@@ -247,7 +247,9 @@
               html += '<div style="display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap;margin:2rem auto;">';
               imgs.forEach(function(img) {
                 html += '<div style="flex:1;min-width:200px;max-width:420px;text-align:center;">';
-                html += '<img src="' + (img.url || '') + '" alt="' + (img.alt || '') + '" style="' + imgStyle(img, true) + '" />';
+                html += '<div style="height:280px;display:flex;align-items:center;justify-content:center;">';
+                html += '<img src="' + (img.url || '') + '" alt="' + (img.alt || '') + '" style="max-width:100%;max-height:280px;object-fit:contain;border-radius:16px;" />';
+                html += '</div>';
                 if (img.caption) html += '<p style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.75rem;">' + img.caption + '</p>';
                 html += '</div>';
               });

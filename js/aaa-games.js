@@ -37,15 +37,15 @@
   var STATIC = {
     pc: [
       { name: 'Doom: The Dark Ages',          score: 88, studio: 'id Software',    year: 2025, img: STEAM + '2922130/header.jpg' },
-      { name: 'Assassin\'s Creed Shadows',    score: 76, studio: 'Ubisoft',        year: 2025, img: STEAM + '3001802/header.jpg' },
-      { name: 'Alan Wake 2',                  score: 83, studio: 'Remedy',         year: 2023, img: STEAM + '2050650/header.jpg' },
+      { name: 'Monster Hunter Wilds',         score: 90, studio: 'Capcom',         year: 2025, img: STEAM + '2246340/header.jpg' },
+      { name: 'Resident Evil 4 Remake',       score: 93, studio: 'Capcom',         year: 2023, img: STEAM + '2050650/header.jpg' },
       { name: 'Hogwarts Legacy',              score: 84, studio: 'WB Games',       year: 2023, img: STEAM + '990080/header.jpg'  },
       { name: 'Cyberpunk 2077',               score: 88, studio: 'CD Projekt Red', year: 2020, img: STEAM + '1091500/header.jpg' }
     ],
     console: [
       { name: 'GTA VI',                       score: 97, studio: 'Rockstar Games', year: 2025, img: '' },
-      { name: 'Final Fantasy VII Rebirth',    score: 92, studio: 'Square Enix',    year: 2024, img: STEAM + '2777660/header.jpg' },
-      { name: 'Marvel\'s Spider-Man 2',       score: 90, studio: 'Insomniac',      year: 2023, img: STEAM + '2420510/header.jpg' },
+      { name: 'Astro Bot',                    score: 94, studio: 'Sony Japan',     year: 2024, img: STEAM + '2906270/header.jpg' },
+      { name: 'Ghost of Tsushima',            score: 91, studio: 'Sucker Punch',   year: 2024, img: STEAM + '2215430/header.jpg' },
       { name: 'God of War Ragnarök',          score: 94, studio: 'Santa Monica',   year: 2022, img: STEAM + '2322010/header.jpg' },
       { name: 'Final Fantasy XVI',            score: 87, studio: 'Square Enix',    year: 2023, img: STEAM + '2515020/header.jpg' }
     ]

@@ -548,18 +548,6 @@
       ]
     }
   ],
-  "psplus": {
-    "updated": "December 2025",
-    "monthly": [
-      {
-        "title": "Sample Monthly Game",
-        "desc": "Replace this with the real monthly PS+ game via Admin → PS+ Library.",
-        "url": "https://www.playstation.com/en-us/ps-plus/whats-new/",
-        "img": ""
-      }
-    ],
-    "catalog": []
-  },
   "sections": {
     "home": {
       "services": {
@@ -590,7 +578,7 @@
         "tag": "PlayStation",
         "title": "<span style='color:#6fa3ef;'>PS+</span> <span class='highlight'>Game Library</span>",
         "desc": "Current PS+ games curated by our team — updated every month. Essential · Extra · Premium",
-        "visible": true
+        "visible": false
       },
       "psplus_auto": {
         "tag": "🤖 Auto-Fetched",
@@ -614,7 +602,7 @@
         "tag": "PC Gaming",
         "title": "Top <span class='highlight'>PC Games</span> Right Now",
         "desc": "Must-play titles on PC.",
-        "visible": true
+        "visible": false
       },
       "consoles_gallery": {
         "tag": "Hardware",
@@ -626,13 +614,13 @@
         "tag": "Just Released",
         "title": "Top 5 <span class='highlight'>New Games</span>",
         "desc": "Latest PC & console releases you should be playing right now.",
-        "visible": true
+        "visible": false
       },
       "top_games": {
         "tag": "Top Picks",
         "title": "Top 5 <span class='highlight'>Best Games</span>",
         "desc": "Best-rated games across PC & consoles — updated automatically.",
-        "visible": true
+        "visible": false
       },
       "aaa_games": {
         "tag": "💎 Blockbusters",
@@ -644,7 +632,7 @@
         "tag": "All-Time Classics",
         "title": "Top 10 <span class='highlight'>Retro Games</span>",
         "desc": "Legendary titles from the golden age of gaming — every console, every era.",
-        "visible": true
+        "visible": false
       },
       "yt_highlights": {
         "tag": "PlayStation Official",
